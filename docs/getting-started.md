@@ -7,11 +7,19 @@
 
 ## Base URL
 
+The REST API is served by LMU’s built‑in WebUI.  The host and port are
+configured in `UserData/player/Settings.JSON`.
+
+With the default settings the API is reachable at:
+
 ```text
-http://localhost:<PORT>/rest
+http://localhost:6397/rest
 ```
 
-> Replace `<PORT>` with the port exposed by your LMU instance (to be documented once confirmed).
+If you modify the configuration (for example, change the bind address to
+`0.0.0.0` or a custom IP), the base URL will update accordingly.  See
+the [Accessing the API](docs/access.md) page for details on how to change
+these values.
 
 ## Exploring Endpoints
 
