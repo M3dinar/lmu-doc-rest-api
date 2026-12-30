@@ -1,16 +1,16 @@
 # `GET /rest/watch/replay/getReplayFolder`
 
-Brief description of what this endpoint does.
+Returns the configured custom and default replay folder paths.
 
 ---
 
 ## `GET /rest/watch/replay/getReplayFolder`
 
-Short description of what this endpoint returns or does.
+Returns a JSON object containing the `custom` and `default` directory paths where Le Mans Ultimate stores replay files.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Any
+- **Source:** Live LMU REST API
 
 ### Parameters
 
@@ -18,21 +18,23 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+```json
+{
+  "custom": "<LMU_INSTALL_DIR>\\UserData\\Replays\\",
+  "default": "<LMU_INSTALL_DIR>\\UserData\\Replays\\"
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `custom` | `string` | Custom replay folder path (can be updated via `PUT /rest/watch/replay/setReplayFolder`) | Windows filesystem path |
+| `default` | `string` | Default replay folder path | Windows filesystem path |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- The endpoint returns `Content-Type: text/plain` even though the body is valid JSON.
+- Returned paths use escaped backslashes (`\\`) and include a trailing backslash.
