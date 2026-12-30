@@ -20,4 +20,27 @@ Shared enums, status codes, and units observed across the LMU REST API.
 
 ## Enums
 
-*(To be documented as endpoints are explored.)*
+### Replay Commands (`REPLAY_COMMANDS`)
+
+*(Observed in [lmu-steward](https://github.com/misirlu13/lmu-steward) `constants.ts`)*
+
+- **UI toggles:**
+  - `speedo` (`TOGGLE_SPEEDOMETER`)
+  - `trackMap` (`TOGGLE_TRACK_MAP`)
+  - `hud` (`TOGGLE_HUD`)
+  - `replayUI` (`TOGGLE_REPLAY_UI`)
+  - `all` (`TOGGLE_ALL`)
+- **Time:**
+  - `replayTime` (`SET_TIME`)
+- **Focus car:**
+  - `focusForward` (`NEXT_CAR`)
+  - `focusBackward` (`PREVIOUS_CAR`)
+  - `focusCar` (`FOCUS_CAR`)
+- **Scan / VCR playback (`/rest/watch/replayCommand/{command}`):**
+  - `VCRCOMMAND_REVERSESCAN` (`REVERSE_SCAN`)
+  - `VCRCOMMAND_PLAYBACKWARDS` (`PLAYBACK_BACKWARDS`)
+  - `VCRCOMMAND_SLOWBACKWARDS` (`SLOW_BACKWARDS`)
+  - `VCRCOMMAND_STOP` (`STOP`)
+  - `VCRCOMMAND_SLOW` (`SLOW`)
+  - `VCRCOMMAND_PLAY` (`PLAY`)
+  - `VCRCOMMAND_FORWARDSCAN` (`FORWARD_SCAN`)
