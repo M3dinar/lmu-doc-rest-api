@@ -1,38 +1,33 @@
 # `PUT /rest/watch/replayCommand/{command}`
 
-Brief description of what this endpoint does.
+Sends a replay playback/VCR command to the game.
 
 ---
 
 ## `PUT /rest/watch/replayCommand/{command}`
 
-Short description of what this endpoint returns or does.
+Controls replay playback (play, stop, slow, fast-forward/reverse scan, etc.).
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** Replay
+- **Source:** [lmu-steward](https://github.com/misirlu13/lmu-steward) (`constants.ts`), [NeoPedal](https://github.com/Keenny38/NeoPedal), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| command | path | string | No |  |
-
+| `command` | `path` | `string` | Yes | VCR command name — see [Replay Commands (`REPLAY_COMMANDS`)](../reference/enums.md#replay-commands-replay_commands) (`VCRCOMMAND_PLAY`, `VCRCOMMAND_STOP`, `VCRCOMMAND_SLOW`, `VCRCOMMAND_FORWARDSCAN`, `VCRCOMMAND_REVERSESCAN`, `VCRCOMMAND_PLAYBACKWARDS`, `VCRCOMMAND_SLOWBACKWARDS`) |
 
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+*(Empty or status response; no payload fields documented.)*
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | — | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- See [Enums & Reference Values](../reference/enums.md#replay-commands-replay_commands) for the full list of `VCRCOMMAND_*` values.
