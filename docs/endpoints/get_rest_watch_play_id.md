@@ -1,38 +1,35 @@
 # `GET /rest/watch/play/{id}`
 
-Brief description of what this endpoint does.
+Returns a status/result code for playing the replay identified by `id`.
 
 ---
 
 ## `GET /rest/watch/play/{id}`
 
-Short description of what this endpoint returns or does.
+Queries or triggers playback for a given replay `id` (from `GET /rest/watch/replays`) and returns an integer response.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Any
+- **Source:** Live LMU REST API
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| id | path | integer | No |  |
-
+| `id` | `path` | `integer` | Yes | Replay identifier from `GET /rest/watch/replays` |
 
 ### Response (`200 OK`)
 
+```json
+7
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| *(root)* | `integer` | Integer status/result code returned by the endpoint | Observed: `7` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Calling `GET /rest/watch/play/0` returns `Content-Type: application/json` with a bare integer (`7`). The exact meaning of the integer value has not been determined yet.
