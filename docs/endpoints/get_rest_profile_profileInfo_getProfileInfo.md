@@ -1,16 +1,16 @@
 # `GET /rest/profile/profileInfo/getProfileInfo`
 
-Brief description of what this endpoint does.
+Returns the player's profile information.
 
 ---
 
 ## `GET /rest/profile/profileInfo/getProfileInfo`
 
-Short description of what this endpoint returns or does.
+Returns profile metadata for the active player.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** Any
+- **Source:** [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/main/api/lmu-api.live.test.ts`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,16 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+*(Full payload not yet captured.)*
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | Player profile information | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Verified as an active live API route in `lmu-steward`'s live API test suite.
