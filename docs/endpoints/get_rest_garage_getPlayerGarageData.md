@@ -1,16 +1,16 @@
 # `GET /rest/garage/getPlayerGarageData`
 
-Brief description of what this endpoint does.
+Returns the player's current garage setup data.
 
 ---
 
 ## `GET /rest/garage/getPlayerGarageData`
 
-Short description of what this endpoint returns or does.
+Returns the player's vehicle garage setup parameters, including steering lock.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** Any
+- **Source:** [TinyPedal](https://github.com/TinyPedal/TinyPedal) (`tinypedal/adapter/lmu_restapi.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,25 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+*(Full payload not yet captured; fields below are those observed in TinyPedal.)*
+
+```json
+{
+  "VM_STEER_LOCK": {
+    "stringValue": "0.0"
+  }
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `VM_STEER_LOCK.stringValue` | `string` | Steering lock setting as a string | Parsed to `float` via `steerlock_to_number` in TinyPedal |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Available even outside an active driving session (`active_only=False` in TinyPedal).
+- TinyPedal also exports the full car setup structure from this payload via `export_lmu_car_setup`.

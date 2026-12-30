@@ -1,16 +1,16 @@
 # `GET /rest/strategy/pitstop-estimate`
 
-Brief description of what this endpoint does.
+Returns estimated pitstop duration breakdown for the player's vehicle.
 
 ---
 
 ## `GET /rest/strategy/pitstop-estimate`
 
-Short description of what this endpoint returns or does.
+Returns estimated total pitstop time and damage repair time.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** In Session (active vehicle)
+- **Source:** [TinyPedal](https://github.com/TinyPedal/TinyPedal) (`tinypedal/adapter/lmu_restapi.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,24 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+*(Full payload not yet captured; fields below are those observed in TinyPedal.)*
+
+```json
+{
+  "total": 0.0,
+  "damage": 0.0
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `total` | `number` | Estimated total pitstop duration | Seconds (`float`) |
+| `damage` | `number` | Estimated damage repair duration | Seconds (`float`) |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Polled only when the player is in an active session (`active_only=True` in TinyPedal).
