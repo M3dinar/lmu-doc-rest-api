@@ -13,6 +13,7 @@ The official Swagger specification provided by the game lists available endpoint
 - [Endpoint Template](docs/endpoints/_template.md) — Standard format for documenting an endpoint.
 - [Enums & Reference Values](docs/reference/enums.md) — Shared types, units, and known enum values.
 - [Sources & Acknowledgments](docs/sources.md) — Community projects and contributors whose work helped document this API.
+- [Accessing the API](docs/access.md) — How to reach the REST API and change its host/port.
 - `docs/endpoints/` — Endpoint documentation grouped by domain.
 - `swagger/` — Raw Swagger/OpenAPI specification files from the game.
 
