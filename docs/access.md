@@ -36,7 +36,7 @@ running a headless server or accessing it from a remote client) you can edit
 ```json
 {
   "Miscellaneous": {
-    "WebUI bind": "0.0.0.0",   // or a specific IP address
+    "WebUI bind": "127.0.0.1",   // or a specific IP address
     "WebUI port": 6397
   }
 }
@@ -48,6 +48,10 @@ running a headless server or accessing it from a remote client) you can edit
 
 After restarting LMU the API will be reachable at the configured host and
 port.  The Swagger UI URL will update accordingly.
+
+* **Firewall** – If you expose the API on a network, make sure the port
+  (default `6397`) is open in your firewall so that external clients can
+  connect.
 
 > **Note** – Changing the bind address or port does **not** affect any
 > existing client connections.  Clients will need to reconnect to the new
