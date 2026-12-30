@@ -8,4 +8,4 @@ Thank you to the authors and maintainers of these projects — they are contribu
 
 | Project | Author / Maintainer | Link | Notes / Areas Covered |
 | :--- | :--- | :--- | :--- |
-| *(Example)* | — | — | *(Add projects here as they are referenced)* |
+| TinyPedal | TinyPedal Contributors | https://github.com/TinyPedal/TinyPedal | LMU REST API endpoints (`tinypedal/adapter/lmu_restapi.py`, `tinypedal/ui/vehicle_brand_editor.py`): sessions, weather, garage setup, pit menu, stint handoff, pitstop estimate, race car |

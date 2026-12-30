@@ -1,16 +1,16 @@
 # `GET /rest/garage/PitMenu/receivePitMenu`
 
-Brief description of what this endpoint does.
+Returns the current pit menu configuration for the player's vehicle.
 
 ---
 
 ## `GET /rest/garage/PitMenu/receivePitMenu`
 
-Short description of what this endpoint returns or does.
+Returns pitstop menu settings, used by TinyPedal to determine absolute fuel/energy refilling.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** In Session (active vehicle)
+- **Source:** [TinyPedal](https://github.com/TinyPedal/TinyPedal) (`tinypedal/adapter/lmu_restapi.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,36 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+*(Full payload not yet captured; array structure and fields below are those observed in TinyPedal's `absolute_refilling`.)*
+
+```json
+[
+  {
+    "name": "VIRTUAL ENERGY:",
+    "currentSetting": 100
+  },
+  {
+    "name": "FUEL:",
+    "currentSetting": 0,
+    "settings": [
+      {
+        "text": "50.0 L"
+      }
+    ]
+  }
+]
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `[].name` | `string` | Pit menu item label | e.g. `"VIRTUAL ENERGY:"`, `"FUEL:"` |
+| `[].currentSetting` | `integer` / `number` | Current setting value (for Virtual Energy, percent) or index into `settings` (for Fuel) | `0`–`100` (Virtual Energy) or array index |
+| `[].settings[].text` | `string` | Human-readable option text (e.g. fuel volume in `L` or `gal`) | e.g. `"50.0 L"` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Polled only when the player is in an active session (`active_only=True` in TinyPedal).

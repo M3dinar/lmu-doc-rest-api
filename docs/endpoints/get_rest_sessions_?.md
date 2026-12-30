@@ -1,16 +1,16 @@
 # `GET /rest/sessions/?`
 
-Brief description of what this endpoint does.
+Returns session configuration settings for the current event.
 
 ---
 
 ## `GET /rest/sessions/?`
 
-Short description of what this endpoint returns or does.
+Returns session settings such as race time scale and private qualifying status.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** Any
+- **Source:** [TinyPedal](https://github.com/TinyPedal/TinyPedal) (`tinypedal/adapter/lmu_restapi.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,29 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+*(Full payload not yet captured; fields below are those observed in TinyPedal.)*
+
+```json
+{
+  "SESSSET_race_timescale": {
+    "currentValue": 1
+  },
+  "SESSSET_private_qual": {
+    "currentValue": 0
+  }
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `SESSSET_race_timescale.currentValue` | `integer` | Race time scale multiplier | `int` (default `1` in TinyPedal) |
+| `SESSSET_private_qual.currentValue` | `integer` | Private qualifying setting | `int` (default `0` in TinyPedal) |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Available even outside an active driving session (`active_only=False` in TinyPedal).
+- Called as `/rest/sessions` in TinyPedal.
