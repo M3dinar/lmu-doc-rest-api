@@ -35,8 +35,10 @@ running a headless server or accessing it from a remote client) you can edit
 
 ```json
 {
-  "WebUI bind": "0.0.0.0",   // or a specific IP address
-  "WebUI port": 6397
+  "Miscellaneous": {
+    "WebUI bind": "0.0.0.0",   // or a specific IP address
+    "WebUI port": 6397
+  }
 }
 ```
 
