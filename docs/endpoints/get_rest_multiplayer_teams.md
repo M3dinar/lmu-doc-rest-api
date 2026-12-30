@@ -1,16 +1,16 @@
 # `GET /rest/multiplayer/teams`
 
-Brief description of what this endpoint does.
+Returns multiplayer team and driver metadata for an online server session.
 
 ---
 
 ## `GET /rest/multiplayer/teams`
 
-Short description of what this endpoint returns or does.
+Returns a dictionary of drivers on an online server, including their nationality and team name.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** Online / Multiplayer Session
+- **Source:** [NeoPedal](https://github.com/Keenny38/NeoPedal) (`neopedal/driver_nations.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,26 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+*(Full payload not yet captured; structure and fields below are those observed in NeoPedal.)*
+
+```json
+{
+  "Driver Name": {
+    "nationality": "FRA",
+    "teamName": "Example Team"
+  }
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `<driverName>.nationality` | `string` | Driver nationality code/name as reported by the server | e.g. `"FRA"` |
+| `<driverName>.teamName` | `string` | Team name | `string` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Used by NeoPedal to resolve driver nationalities on online servers.

@@ -1,16 +1,16 @@
 # `GET /rest/sessions/getAllVehicles`
 
-Brief description of what this endpoint does.
+Returns the list of all available vehicles.
 
 ---
 
 ## `GET /rest/sessions/getAllVehicles`
 
-Short description of what this endpoint returns or does.
+Returns an array of vehicle entries with name, manufacturer, and file path metadata.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** Any
+- **Source:** [NeoPedal](https://github.com/Keenny38/NeoPedal) (`neopedal/process/game_images.py`, `neopedal/ui/vehicle_brand_editor.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,30 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+*(Full payload not yet captured; fields below are those observed in NeoPedal.)*
+
+```json
+[
+  {
+    "name": "Example Vehicle Name",
+    "manufacturer": "Example Manufacturer",
+    "vehFile": "example.veh",
+    "fullPathTree": "Class / Team / Vehicle"
+  }
+]
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `[].name` | `string` | Vehicle display name | `string` |
+| `[].manufacturer` | `string` | Vehicle manufacturer / brand | `string` |
+| `[].vehFile` | `string` | Vehicle `.veh` file name | `string` |
+| `[].fullPathTree` | `string` | Hierarchical path in vehicle selector | `string` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Used by NeoPedal's vehicle brand editor and game image resolver.

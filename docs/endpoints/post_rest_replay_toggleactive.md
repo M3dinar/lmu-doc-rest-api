@@ -1,16 +1,16 @@
 # `POST /rest/replay/toggleactive`
 
-Brief description of what this endpoint does.
+Toggles replay mode on or off.
 
 ---
 
 ## `POST /rest/replay/toggleactive`
 
-Short description of what this endpoint returns or does.
+Switches between live/monitor view and replay mode.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** In Session / Replay
+- **Source:** [NeoPedal](https://github.com/Keenny38/NeoPedal) (`tests/test_bug_audit_2026_11_01.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,16 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+*(Empty or status response; no payload fields documented.)*
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | — | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Used by NeoPedal's replay controls.
