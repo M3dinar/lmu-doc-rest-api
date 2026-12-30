@@ -1,16 +1,16 @@
 # `GET /rest/watch/focus`
 
-Brief description of what this endpoint does.
+Returns the slot ID of the vehicle currently focused by the camera.
 
 ---
 
 ## `GET /rest/watch/focus`
 
-Short description of what this endpoint returns or does.
+Returns the integer slot ID of the focused vehicle, or `-1` when outside a session (e.g. in menus).
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** Any
+- **Source:** [NeoPedal](https://github.com/Keenny38/NeoPedal) (`neopedal/ui/quick/game_camera.py`, `neopedal/ui/quick/replays_common.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,18 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+```json
+0
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| *(root)* | `integer` | Slot ID of the car on camera | `>= 0` in session; `-1` outside a session (or `400` with `-1` body) |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Answers even outside an active session (`-1`), making it useful as a lightweight check that the game is running.
