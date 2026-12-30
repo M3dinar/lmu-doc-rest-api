@@ -10,3 +10,4 @@ Thank you to the authors and maintainers of these projects — they are contribu
 | :--- | :--- | :--- | :--- |
 | TinyPedal | TinyPedal Contributors | https://github.com/TinyPedal/TinyPedal | LMU REST API endpoints (`tinypedal/adapter/lmu_restapi.py`, `tinypedal/ui/vehicle_brand_editor.py`): sessions, weather, garage setup, pit menu, stint handoff, pitstop estimate, race car |
 | NeoPedal | Keenny38 | https://github.com/Keenny38/NeoPedal | LMU REST API endpoints: strategy usage, standings, multiplayer teams, sessions, garage, replay & camera control |
+| lmu-steward | misirlu13 | https://github.com/misirlu13/lmu-steward | LMU REST API endpoints, live API tests, constants & camera/replay behavior (`/rest/watch/*`, `/rest/replay/*`, `/rest/profile/*`) |
