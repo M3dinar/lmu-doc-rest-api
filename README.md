@@ -1,2 +1,21 @@
 # lmu-doc-rest-api
-Documentation on the rest API available in Le Mans Ultimate
+
+Documentation for the REST API available in **Le Mans Ultimate (LMU)**.
+
+> [!NOTE]
+> **Target LMU Version:** `1.5.x`
+
+The official Swagger specification provided by the game lists available endpoints but does not document response payloads, field types, or exploitable values. This repository aims to fill that gap with observed responses, field descriptions, and reference values.
+
+## Documentation Structure
+
+- [Getting Started](docs/getting-started.md) — Prerequisites, base URL, and how to query the API.
+- [Endpoint Template](docs/endpoints/_template.md) — Standard format for documenting an endpoint.
+- [Enums & Reference Values](docs/reference/enums.md) — Shared types, units, and known enum values.
+- [Sources & Acknowledgments](docs/sources.md) — Community projects and contributors whose work helped document this API.
+- `docs/endpoints/` — Endpoint documentation grouped by domain.
+- `swagger/` — Raw Swagger/OpenAPI specification files from the game.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [Git Workflow & Rules](docs/git-workflow.md) before opening a branch or committing changes.
