@@ -1,38 +1,33 @@
 # `POST /rest/replay/CameraController/setCamera`
 
-Brief description of what this endpoint does.
+Sets the active camera group/angle.
 
 ---
 
 ## `POST /rest/replay/CameraController/setCamera`
 
-Short description of what this endpoint returns or does.
+Switches the active camera in both replays and live sessions.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** In Session / Replay
+- **Source:** [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/renderer/components/Live/LiveCameraControls.tsx`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | No parameters |
-
+| — | — | — | — | Camera group / direction payload (see Notes) |
 
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+*(Empty or status response; no payload fields documented.)*
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | — | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Despite its `/rest/replay/` prefix, this endpoint also works during live sessions (verified in `lmu-steward` when `/rest/replay/isActive` is `false`).
