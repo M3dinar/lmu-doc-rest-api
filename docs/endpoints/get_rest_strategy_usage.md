@@ -1,16 +1,16 @@
 # `GET /rest/strategy/usage`
 
-Brief description of what this endpoint does.
+Returns per-driver lap-by-lap strategy usage (virtual energy, fuel, tyres, pitstops, and stints).
 
 ---
 
 ## `GET /rest/strategy/usage`
 
-Short description of what this endpoint returns or does.
+Returns a dictionary keyed by driver name, where each value is a list of lap usage records.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** In Session
+- **Source:** [NeoPedal](https://github.com/Keenny38/NeoPedal) (`neopedal/energy_usage.py`, `neopedal/process/team_usage.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,36 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+*(Full payload not yet captured; structure and fields below are those observed in NeoPedal.)*
+
+```json
+{
+  "Driver Name": [
+    {
+      "lap": 1,
+      "pit": false,
+      "stint": 1,
+      "ve": 0.0,
+      "fuel": 0.0,
+      "tyres": {}
+    }
+  ]
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `<driverName>[].lap` | `integer` | Lap number | `int` |
+| `<driverName>[].pit` | `boolean` | Whether a pit stop occurred on this lap | `true` / `false` |
+| `<driverName>[].stint` | `integer` | Stint index | `int` |
+| `<driverName>[].ve` | `number` | Virtual energy level / usage | `float` (percent of a full tank) |
+| `<driverName>[].fuel` | `number` | Fuel level / usage (optional) | `float` |
+| `<driverName>[].tyres` | `object` | Tyre data (optional) | `object` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- `fuel` and `tyres` may be omitted depending on vehicle/session.
