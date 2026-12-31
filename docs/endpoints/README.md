@@ -194,7 +194,7 @@ Index of all endpoint documentation files, grouped by category.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | GET | `/rest/profile/` | Returns basic information for the active player profile. | [doc](profile/get_rest_profile.md) | 1.5.0.2 | Verified |
 | GET | `/rest/profile/eacActive` | Returns whether EAC is active. | [doc](profile/get_rest_profile_eacActive.md) | 1.5.0.2 | Verified |
-| GET | `/rest/profile/firstRun` | — | [doc](profile/get_rest_profile_firstRun.md) | — | To document |
+| GET | `/rest/profile/firstRun` | Returns whether the game is in its first-run state. | [doc](profile/get_rest_profile_firstRun.md) | 1.5.0.2 | Verified |
 | GET | `/rest/profile/getAuthSessionTicket` | — | [doc](profile/get_rest_profile_getAuthSessionTicket.md) | — | To document |
 | GET | `/rest/profile/inDevMode` | — | [doc](profile/get_rest_profile_inDevMode.md) | — | To document |
 | GET | `/rest/profile/profileInfo/getProfileInfo` | Returns the player's profile information. | [doc](profile/get_rest_profile_profileInfo_getProfileInfo.md) | — | To document |
