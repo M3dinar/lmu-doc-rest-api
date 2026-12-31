@@ -17,7 +17,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/sessions/SaveLoad/getSaveJSON` | Returns the current session save data as JSON. | [doc](sessions/get_rest_sessions_SaveLoad_getSaveJSON.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/amount` | Returns session counts by session type. | [doc](sessions/get_rest_sessions_amount.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/getAllVehicles` | Returns the list of available vehicles. | [doc](sessions/get_rest_sessions_getAllVehicles.md) | 1.5.0.2 | Verified |
-| GET | `/rest/sessions/getTracksAll` | Returns the list of all available tracks and layouts. | [doc](sessions/get_rest_sessions_getTracksAll.md) | 1.3 | Verified |
+| GET | `/rest/sessions/getTracksAll` | Returns the list of available tracks and layouts. | [doc](sessions/get_rest_sessions_getTracksAll.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/getTracksInSeries` | — | [doc](sessions/get_rest_sessions_getTracksInSeries.md) | — | To document |
 | GET | `/rest/sessions/opponents` | — | [doc](sessions/get_rest_sessions_opponents.md) | — | To document |
 | GET | `/rest/sessions/opponents/all` | — | [doc](sessions/get_rest_sessions_opponents_all.md) | — | To document |

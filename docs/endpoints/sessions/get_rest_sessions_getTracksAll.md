@@ -1,16 +1,16 @@
 # `GET /rest/sessions/getTracksAll`
 
-Returns the list of all available tracks and layouts.
+Returns the list of available tracks and layouts.
 
 ---
 
 ## `GET /rest/sessions/getTracksAll`
 
-Returns an array of track/layout entries with scene, venue, and event names.
+Returns the list of available tracks and layouts.
 
-- **Verified on LMU version:** `1.3` (per NeoPedal test fixture)
-- **Game state required:** Any
-- **Source:** [NeoPedal](https://github.com/Keenny38/NeoPedal) (`tests/test_track_names.py`), see [Sources & Acknowledgments](../../sources.md)
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Any (tested during solo AI race; inactive behavior not retested)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification; [NeoPedal](https://github.com/Keenny38/NeoPedal), see [Sources & Acknowledgments](../../sources.md)
 
 ### Parameters
 
@@ -20,24 +20,36 @@ Returns an array of track/layout entries with scene, venue, and event names.
 
 ### Response (`200 OK`)
 
-*(Full payload not yet captured; fields below are those observed in NeoPedal.)*
+Observed response excerpt (`Content-Type: application/json; charset=utf-8`; identifiers and paths redacted):
 
 ```json
 [
   {
-    "sceneDesc": "LEMANSWEC",
-    "properTrackName": "Circuit de la Sarthe",
-    "cmpName": "LeMans_2023",
-    "trackName": "Circuit de la Sarthe",
-    "eventName": "24 Heures du Mans"
-  },
-  {
-    "sceneDesc": "LEMANSWEC_MULSANNE",
-    "properTrackName": "Circuit de la Sarthe Mulsanne",
-    "cmpName": "LeMans_2023",
-    "trackName": "Circuit de la Sarthe",
-    "eventName": "Circuit de la Sarthe Mulsanne",
-    "layoutName": "Mulsanne Circuit"
+    "cmpName": "PortimaoWEC_2023",
+    "corners": "15",
+    "countryCode": "PT",
+    "defaultPracticeStartTime": 660,
+    "defaultPracticeWeather": [
+      {
+        "Duration": 30,
+        "Humidity": 41,
+        "RainChance": 0,
+        "Sky": 1,
+        "StartTime": 540,
+        "Temperature": 28,
+        "WindDirection": 2,
+        "WindSpeed": 20
+      }
+    ],
+    "eventName": "4 Hours of Portimao",
+    "isOwned": true,
+    "location": "Portimão, Portugal",
+    "properTrackName": "Algarve International Circuit",
+    "sceneDesc": "PORTIMAOELMS",
+    "trackLength": "4.653",
+    "trackName": "Algarve International Circuit",
+    "type": "Road Course",
+    "version": "1.29"
   }
 ]
 ```
@@ -46,13 +58,17 @@ Returns an array of track/layout entries with scene, venue, and event names.
 
 | Field | Type | Description | Possible Values / Units |
 | :--- | :--- | :--- | :--- |
-| `[].sceneDesc` | `string` | Scene descriptor identifier | e.g. `"LEMANSWEC"`, `"PORTIMAOWEC"` |
-| `[].properTrackName` | `string` | Full proper track name | e.g. `"Circuit de la Sarthe"` |
-| `[].cmpName` | `string` | Component / package name | e.g. `"LeMans_2023"` |
-| `[].trackName` | `string` | Base venue / track name | e.g. `"Circuit de la Sarthe"` |
-| `[].eventName` | `string` | Event name | e.g. `"24 Heures du Mans"` |
-| `[].layoutName` | `string` | Layout name (optional, present on alternate layouts) | e.g. `"Mulsanne Circuit"` |
+| Array entry | `object` | Track/layout metadata | 42 entries observed in the full response |
+| `sceneDesc` / `cmpName` | `string` | Scene and component identifiers | Observed values include `PORTIMAOELMS` and `PortimaoWEC_2023` |
+| `properTrackName` / `trackName` / `eventName` | `string` | Track, venue, and event names | Observed values vary by entry |
+| `defaultPracticeWeather` / `defaultQualifyWeather` / `defaultRaceWeather` | `array` | Default weather entries | Weather arrays observed with five entries each |
+| `id`, `sceneSig`, `image`, `thumbnail`, `premId` | `string` / `number` | Persistent identifiers and asset metadata | Present in the full response; redacted or omitted in the example |
 
 ### Notes & Edge Cases
 
-- `layoutName` is only present for alternate layouts (e.g. `LEMANSWEC_MULSANNE`, `BAHRAINWEC_OUTER`).
+- The example is an excerpt of 42 observed entries from a 114,536-byte response.
+- Persistent identifiers, signatures, and asset paths were redacted or omitted; weather arrays are shortened in the excerpt.
+- NeoPedal previously documented alternate-layout names; direct observation on LMU 1.5.0.2 confirms the response structure.
+- This endpoint returned `Content-Type: application/json; charset=utf-8`.
+
+Shared session fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).
