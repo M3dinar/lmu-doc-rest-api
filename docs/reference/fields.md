@@ -107,3 +107,48 @@ Shared structures observed in the `/rest/sessions` GET responses (LMU 1.5.0.2).
 | Track entry | `object` | Track/layout metadata returned by track GET endpoints | Includes scene, event, venue, default session, and weather fields; identifiers/assets redacted |
 | Opponent entry | `object` | Opponent metadata | `id` is an integer and `name` is a string; both anonymized in examples |
 | `isRestartStintActionAvailable` | `boolean` | Restart-action availability | `false` observed |
+
+## Options Fields
+
+Shared structures observed in the `/rest/options` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| `currentValue`, `minValue`, `maxValue`, `stepValue` | `number` | Current value and numeric bounds/step of an option entry | Numeric values; ranges vary by option |
+| `stringValue` | `string` | Display string associated with an option entry | e.g. `"Off"`, `"On"`, `"metric"`, `"0.80"`; can be empty |
+| `valueType` | `string` | Type of an option entry | `LONG`, `FLOAT`, `STRING` observed |
+| Option entry | `object` or `null` | Value used by `GET /rest/options/settings` and `GET /rest/options/display` | Some top-level entries are `null` |
+| `allControls` | `object` | Control configuration grouped into `directInput`, `gamepad`, `keyboard`, and `global` | Observed in `GET /rest/options/UIScreen/Controls` |
+| `input axis properties` | `object` | Axis names mapped to `{ "center": number, "max": number, "min": number }` | Observed on control devices |
+| `Available` / `Selected` | `array` / `object` | Available and selected audio/haptic device entries | Device entries contain string metadata fields |
+| `HardwareDevice`, `Name`, `OutputOnDevice`, `Renderer` | `string` | Device metadata | Empty strings observed for default/disabled entries |
+| `Width`, `Height`, `RefreshRate` | `integer` / `integer[]` | Resolution and its associated refresh-rate values | Observed in `GET /rest/options/getAllResolutions` |
+| `liveInputs` | `object` | Live input snapshot grouped into `di`, `gamepad`, `keyboard`, and `processed inputs` | Values are a point-in-time snapshot |
+| `raw inputs` / `processed inputs` | `object` | Input values keyed by control name | Analog values are numbers; buttons are booleans; `directManualShift` is an integer |
+| `minmax` | `object` | Per-control `{ "min": number, "max": number }` ranges | Observed in `GET /rest/options/liveInputs` |
+
+
+## Profile Fields
+
+Shared structures observed in the `/rest/profile` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| `name`, `nick` | `string` | Player name and nickname in profile payloads | Anonymized in examples |
+| `steamID` (profile payloads) | `string` | Steam identifier returned by profile endpoints | Redacted in examples; profile payloads use a string |
+| `language`, `nationality` | `string` | Profile language and nationality metadata | `english` observed for `language`; other identifiers redacted |
+| `authSessionTicket` | `string` | Authentication session ticket | Sensitive; redacted in examples |
+| Bare boolean response | `boolean` | Response body of `eacActive`, `firstRun`, and `inDevMode` | `true` observed for `eacActive`; `false` observed for the other two |
+
+## Navigation Fields
+
+Shared structures observed in the `/navigation` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| `referrer` | `string` | Navigation referrer returned by `getReferrer` | Empty string observed |
+| `selectedCar` / `trackInfo` | `object` | Vehicle and track metadata returned by `GetLoadingScreen` | Identifiers, signatures, and paths redacted in examples |
+| `loadingStatus` | `object` | Loading state returned by `state` | Contains `loading`, `loadingData`, `percentage`, and `track` |
+| `loadingStatus.loadingData` | `string` | JSON-encoded loading data | A string containing `selectedCar` and `trackInfo`, not a nested object |
+| `loadingStatus.percentage` | `number` | Loading percentage value | `-1.0` observed |
+| `state` | `object` | Navigation and game-state metadata | Includes phase, session, state, mode, build, and user fields |

@@ -1,16 +1,16 @@
 # `GET /rest/options/commandline`
 
-Brief description of what this endpoint does.
+Returns the command line used to launch the game.
 
 ---
 
 ## `GET /rest/options/commandline`
 
-Short description of what this endpoint returns or does.
+Returns the command line used to launch the game.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Menu / Setup (tested state; `GetGameState` reported `Setup`)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
 ### Parameters
 
@@ -18,21 +18,25 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+Observed response (`Content-Type: text/plain`):
+
+```json
+{
+  "commandLine": "\"D:\\SteamLibrary\\steamapps\\common\\Le Mans Ultimate\\Le Mans Ultimate.exe\""
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `commandLine` | `string` | Game executable command line | Observed as a quoted Windows executable path |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- The executable path is specific to the tested installation.
+- The response uses `Content-Type: text/plain` despite containing JSON.
+
+Shared option structures and value types: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).
