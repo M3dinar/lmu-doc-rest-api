@@ -1,16 +1,16 @@
 # `GET /rest/profile/firstRun`
 
-Brief description of what this endpoint does.
+Returns whether the game is in its first-run state.
 
 ---
 
 ## `GET /rest/profile/firstRun`
 
-Short description of what this endpoint returns or does.
+Returns whether the game is in its first-run state.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Menu / Setup (tested state; `GetGameState` reported `Setup`)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
 ### Parameters
 
@@ -18,21 +18,23 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+Observed response (`Content-Type: text/plain`):
+
+```json
+false
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| Response body | `boolean` | Bare JSON boolean rather than an object | Observed `false` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Only `false` was observed; `true` was not observed.
+- The response is a bare JSON boolean served as `Content-Type: text/plain`.
+
+Shared profile fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).

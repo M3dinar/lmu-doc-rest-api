@@ -109,3 +109,28 @@ Shared structures observed in the `/rest/options` GET responses (LMU 1.5.0.2).
 | `raw inputs` / `processed inputs` | `object` | Input values keyed by control name | Analog values are numbers; buttons are booleans; `directManualShift` is an integer |
 | `minmax` | `object` | Per-control `{ "min": number, "max": number }` ranges | Observed in `GET /rest/options/liveInputs` |
 
+
+## Profile Fields
+
+Shared structures observed in the `/rest/profile` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| `name`, `nick` | `string` | Player name and nickname in profile payloads | Anonymized in examples |
+| `steamID` (profile payloads) | `string` | Steam identifier returned by profile endpoints | Redacted in examples; profile payloads use a string |
+| `language`, `nationality` | `string` | Profile language and nationality metadata | `english` observed for `language`; other identifiers redacted |
+| `authSessionTicket` | `string` | Authentication session ticket | Sensitive; redacted in examples |
+| Bare boolean response | `boolean` | Response body of `eacActive`, `firstRun`, and `inDevMode` | `true` observed for `eacActive`; `false` observed for the other two |
+
+## Navigation Fields
+
+Shared structures observed in the `/navigation` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| `referrer` | `string` | Navigation referrer returned by `getReferrer` | Empty string observed |
+| `selectedCar` / `trackInfo` | `object` | Vehicle and track metadata returned by `GetLoadingScreen` | Identifiers, signatures, and paths redacted in examples |
+| `loadingStatus` | `object` | Loading state returned by `state` | Contains `loading`, `loadingData`, `percentage`, and `track` |
+| `loadingStatus.loadingData` | `string` | JSON-encoded loading data | A string containing `selectedCar` and `trackInfo`, not a nested object |
+| `loadingStatus.percentage` | `number` | Loading percentage value | `-1.0` observed |
+| `state` | `object` | Navigation and game-state metadata | Includes phase, session, state, mode, build, and user fields |

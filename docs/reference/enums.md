@@ -59,3 +59,16 @@ Shared enums, status codes, and units observed across the LMU REST API.
 - `GET /rest/options/assign/changestatus` returned `Status: 0`; its meaning was not established from the response.
 - `GET /rest/options/resetVRView` returned `400 Bad Request` with an empty body while the game was in `Setup`; the Swagger specification lists a `200` response.
 - JSON responses from the tested option GET endpoints used `Content-Type: text/plain`.
+
+## Profile
+
+- **Observed boolean responses:** `GET /rest/profile/eacActive` returned `true`; `GET /rest/profile/firstRun` and `GET /rest/profile/inDevMode` returned `false` (LMU 1.5.0.2). These endpoints return bare JSON booleans, not objects.
+- **Language:** `english` was observed in `GET /rest/profile/profileInfo/getProfileInfo`; this is not an exhaustive language enum.
+- **Response convention:** the tested profile GET endpoints returned JSON with `Content-Type: text/plain`.
+- **Sensitive data:** `authSessionTicket` and profile identifiers must be redacted from documentation examples.
+
+## Navigation
+
+- **Observed `state` values (LMU 1.5.0.2):** `gamePhase: BEFORE`, `gameSession: PRACTICE1`, `gameState: GSTATE_SETUP`, `internalStateCode: OP_RAN_REALTIME_PASS`, `navigationState: NAV_MAIN_MENU`, `settingMode: SETTING_GRANDPRIX`, `steamBetaBranchName: default`, and `userState: DEFAULT`. These are observations, not exhaustive enums.
+- **Loading state:** `loading: false` and `percentage: -1.0` were observed in `GET /navigation/state`.
+- **Response convention:** the tested navigation GET endpoints returned JSON with `Content-Type: text/plain`.
