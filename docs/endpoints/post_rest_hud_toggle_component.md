@@ -8,7 +8,7 @@ Toggles an individual HUD component.
 
 Toggles the visibility of one HUD element.
 
-- **Verified on LMU version:** `1.5.0.2` (`speedo`)
+- **Verified on LMU version:** `1.5.0.2` (`speedo`, `trackMap`)
 - **Game state required:** `TBD`
 - **Source:** Direct observation (LMU 1.5.0.2) and [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/main/api/replay.ts`, `postToggleUIElement`; `constants.ts`, `REPLAY_COMMANDS.UI`), see [Sources & Acknowledgments](../sources.md)
 
@@ -32,6 +32,6 @@ Empty response body (`Content-Length: 0`).
 ### Notes & Edge Cases
 
 - **Verified on LMU 1.5.0.2:** `POST /rest/hud/toggle/speedo` with body `{}` returned `200 OK` and hid the speedometer; a second identical call brought it back — both confirmed visually. The endpoint is a toggle: sending it twice restores the initial state.
-- **Observed on LMU 1.5.0.2:** `POST /rest/hud/toggle/trackMap` with body `{}` also returned `200 OK` but produced **no visible change** on the track map in the replay view — a `200` does not guarantee a visible effect.
+- **Also verified on LMU 1.5.0.2:** `POST /rest/hud/toggle/trackMap` with body `{}` toggles the track map. Observed sequence: first call returned `200 OK` with no immediate visible change, second call hid the map, third call brought it back — all confirmed visually. Allow for a possible delay before the first call's effect becomes visible.
 - lmu-steward does **not** send `all` to this endpoint: a payload `{ all: boolean }` is routed to `POST /rest/sessions/setHudOnWatchScreen` + `POST /rest/watch/replay/setReplayUIVisible` instead.
-- The `component` values above are the ones declared in lmu-steward's constants; only `speedo` and `trackMap` have been exercised so far.
+- The `component` values above are the ones declared in lmu-steward's constants; `speedo` and `trackMap` have been exercised so far. `hud` and `replayUI` remain untested.
