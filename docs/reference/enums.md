@@ -78,3 +78,10 @@ Shared enums, status codes, and units observed across the LMU REST API.
 - **Observed `state` values (LMU 1.5.0.2):** `gamePhase: BEFORE`, `gameSession: PRACTICE1`, `gameState: GSTATE_SETUP`, `internalStateCode: OP_RAN_REALTIME_PASS`, `navigationState: NAV_MAIN_MENU`, `settingMode: SETTING_GRANDPRIX`, `steamBetaBranchName: default`, and `userState: DEFAULT`. These are observations, not exhaustive enums.
 - **Loading state:** `loading: false` and `percentage: -1.0` were observed in `GET /navigation/state`.
 - **Response convention:** the tested navigation GET endpoints returned JSON with `Content-Type: text/plain`.
+
+## Garage
+
+- **Observed boolean values (LMU 1.5.0.2):** `isRefreshInProgress` returned `false`; `showOnlyRelevantSetups` returned `true`; `summary.fixedSetupRace` and `summary.unsavedChanges` returned `false`.
+- **Observed unit identifier:** `tireinfo.unitSystem` returned `US_METRIC`.
+- **Observed errors:** `UIScreen/CoopOverview` returned `404 Not Found` with an empty body in the tested state; the tested `setup/notes/(.*)` path values also returned `404` with empty bodies.
+- **Response convention:** the tested garage GET endpoints returned JSON with `Content-Type: text/plain`.

@@ -72,7 +72,7 @@ Index of all endpoint documentation files, grouped by category.
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | DELETE | `/rest/garage/setup/(.*)` | — | [doc](garage/delete_rest_garage_setup_%28.%2A%29.md) | — | To document |
-| GET | `/rest/garage/PitMenu/receivePitMenu` | Returns the current pit menu configuration for the player's vehicle. | [doc](garage/get_rest_garage_PitMenu_receivePitMenu.md) | — | To document |
+| GET | `/rest/garage/PitMenu/receivePitMenu` | Returns the current pit menu configuration for the player's vehicle. | [doc](garage/get_rest_garage_PitMenu_receivePitMenu.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/UIScreen/CarSetupOverview` | — | [doc](garage/get_rest_garage_UIScreen_CarSetupOverview.md) | — | To document |
 | GET | `/rest/garage/UIScreen/CoopOverview` | — | [doc](garage/get_rest_garage_UIScreen_CoopOverview.md) | — | To document |
 | GET | `/rest/garage/UIScreen/DriverHandOffStintEnd` | Returns current stint vehicle wearables and virtual energy data for the player's car. | [doc](garage/get_rest_garage_UIScreen_DriverHandOffStintEnd.md) | — | To document |

@@ -152,3 +152,17 @@ Shared structures observed in the `/navigation` GET responses (LMU 1.5.0.2).
 | `loadingStatus.loadingData` | `string` | JSON-encoded loading data | A string containing `selectedCar` and `trackInfo`, not a nested object |
 | `loadingStatus.percentage` | `number` | Loading percentage value | `-1.0` observed |
 | `state` | `object` | Navigation and game-state metadata | Includes phase, session, state, mode, build, and user fields |
+
+## Garage Fields
+
+Shared structures observed in the `/rest/garage` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| Pit-menu entry | `object` | Pit menu item | Contains `PMC Value`, `currentSetting`, `default`, `name`, and `settings`; setting text is in `settings[].text` |
+| Setup entry | `object` | Garage setup metadata | Contains `created`, `modified`, `name`, `numDiffUpgrades`, and `sameVehicleClass`; names anonymized in examples |
+| `VM_*` entry | `object` | Vehicle setup parameter | 173 top-level entries observed in `getPlayerGarageData`; nested setup data sanitized in examples |
+| Vehicle-condition fields | `object` | Fuel and condition data | `brakeCondition`, `suspensionDamage`, and `tireCondition` are four-element arrays; `fuel`, `fuelCapacity`, and `vehicleDamage` are numbers |
+| Tire-info fields | `object` | Per-wheel tire data | `frontLeft`, `frontRight`, `rearLeft`, and `rearRight` are objects; `unitSystem` is a string |
+| UI-screen response | `object` | Screen-specific garage metadata | Top-level sections include weather, fuel, race position/progress, team, wearables, and wheel data; identifying nested values are redacted |
+| Garage summary fields | `object` | Active setup and track summary | Setup names, raw setup data, paths, and comparison identifiers are redacted in examples |
