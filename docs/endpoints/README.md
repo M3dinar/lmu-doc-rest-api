@@ -88,7 +88,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/garage/setup` | Returns the available garage setup entries. | [doc](garage/get_rest_garage_setup.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/setup/notes/(.*)` | Attempts to return notes for a setup; the tested path values were not available. | [doc](garage/get_rest_garage_setup_notes_%28.%2A%29.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/showOnlyRelevantSetups` | Returns whether only relevant setups are shown. | [doc](garage/get_rest_garage_showOnlyRelevantSetups.md) | 1.5.0.2 | Verified |
-| GET | `/rest/garage/summary` | — | [doc](garage/get_rest_garage_summary.md) | — | To document |
+| GET | `/rest/garage/summary` | Returns garage summary data for the active setup and track. | [doc](garage/get_rest_garage_summary.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/tireinfo` | — | [doc](garage/get_rest_garage_tireinfo.md) | — | To document |
 | POST | `/rest/garage/(VM_.*)` | — | [doc](garage/post_rest_garage_%28VM_.%2A%29.md) | — | To document |
 | POST | `/rest/garage/(WM_.*)-(.*)` | — | [doc](garage/post_rest_garage_%28WM_.%2A%29-%28.%2A%29.md) | — | To document |
