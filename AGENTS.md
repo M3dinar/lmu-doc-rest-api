@@ -13,3 +13,12 @@ Rules and conventions for contributing to and maintaining this documentation rep
 - **Examples**: Include real, sanitized JSON response payloads observed from the API whenever possible.
 - **Shared types & enums**: Document recurring enums, units, and status codes in `docs/reference/enums.md` and link to them rather than duplicating definitions.
 - **Reference section**: When documenting an endpoint, also fill in the reference files — add new shared field definitions to `docs/reference/fields.md` and new enums, units, or status codes to `docs/reference/enums.md`, and link to them from the endpoint document.
+
+## Endpoint Index
+- After adding or updating any endpoint document under `docs/endpoints/`, regenerate the index **before committing**:
+
+  ```bash
+  python3 scripts/generate_endpoints_index.py
+  ```
+
+- This rebuilds `docs/endpoints/README.md` (descriptions, doc links, LMU versions, verification status) from the endpoint documents. Never edit this file manually; always regenerate it with the script.
