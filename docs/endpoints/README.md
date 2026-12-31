@@ -120,7 +120,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/options/getLanguage` | Returns the current game language identifier. | [doc](options/get_rest_options_getLanguage.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/liveInputs` | Returns a live snapshot of raw, processed, and per-device input values. | [doc](options/get_rest_options_liveInputs.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/occlusionCullingSupported` | Returns whether occlusion culling is supported. | [doc](options/get_rest_options_occlusionCullingSupported.md) | 1.5.x (exact patch not exposed) | Verified |
-| GET | `/rest/options/resetVRView` | — | [doc](options/get_rest_options_resetVRView.md) | — | To document |
+| GET | `/rest/options/resetVRView` | Attempts to reset the VR view; the tested request was rejected. | [doc](options/get_rest_options_resetVRView.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/settings` | — | [doc](options/get_rest_options_settings.md) | — | To document |
 | POST | `/rest/options/ApplyVideoOptions` | — | [doc](options/post_rest_options_ApplyVideoOptions.md) | — | To document |
 | POST | `/rest/options/assign/cancel` | — | [doc](options/post_rest_options_assign_cancel.md) | — | To document |
