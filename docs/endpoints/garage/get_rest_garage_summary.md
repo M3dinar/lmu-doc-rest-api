@@ -1,16 +1,16 @@
 # `GET /rest/garage/summary`
 
-Brief description of what this endpoint does.
+Returns garage summary data for the active setup and track.
 
 ---
 
 ## `GET /rest/garage/summary`
 
-Short description of what this endpoint returns or does.
+Returns garage summary data for the active setup and track.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** In Session (car stationary at the stand; tested state; other states not tested)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
 ### Parameters
 
@@ -18,21 +18,41 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+Observed response (`Content-Type: text/plain`):
+
+```json
+{
+  "activeSetup": "<redacted>",
+  "activeSetupRawData": "<redacted>",
+  "compareToSetup": "<redacted>",
+  "currentTrackFolder": "<redacted>",
+  "defaultSetup": "<redacted>",
+  "fixedSetupRace": false,
+  "unsavedChanges": false
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `activeSetup` | `string` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `activeSetupRawData` | `string` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `car` | `object` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `compareToSetup` | `string` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `currentTrackFolder` | `string` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `defaultSetup` | `string` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `fixedSetupRace` | `boolean` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `settingSummaries` | `object` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `track` | `object` | Top-level response field | Nested content omitted or redacted in the excerpt |
+| `unsavedChanges` | `boolean` | Top-level response field | Nested content omitted or redacted in the excerpt |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- The example is a sanitized excerpt of a 25,918-byte response; car, track, and setting-summary objects were omitted.
+- Setup names, raw setup data, track-folder paths, and comparison identifiers were redacted.
+- The response uses `Content-Type: text/plain` despite containing JSON.
+
+Shared garage fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).

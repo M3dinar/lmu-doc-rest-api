@@ -72,24 +72,24 @@ Index of all endpoint documentation files, grouped by category.
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | DELETE | `/rest/garage/setup/(.*)` | — | [doc](garage/delete_rest_garage_setup_%28.%2A%29.md) | — | To document |
-| GET | `/rest/garage/PitMenu/receivePitMenu` | Returns the current pit menu configuration for the player's vehicle. | [doc](garage/get_rest_garage_PitMenu_receivePitMenu.md) | — | To document |
-| GET | `/rest/garage/UIScreen/CarSetupOverview` | — | [doc](garage/get_rest_garage_UIScreen_CarSetupOverview.md) | — | To document |
-| GET | `/rest/garage/UIScreen/CoopOverview` | — | [doc](garage/get_rest_garage_UIScreen_CoopOverview.md) | — | To document |
-| GET | `/rest/garage/UIScreen/DriverHandOffStintEnd` | Returns current stint vehicle wearables and virtual energy data for the player's car. | [doc](garage/get_rest_garage_UIScreen_DriverHandOffStintEnd.md) | — | To document |
-| GET | `/rest/garage/UIScreen/DriverHandOffStintStart` | — | [doc](garage/get_rest_garage_UIScreen_DriverHandOffStintStart.md) | — | To document |
-| GET | `/rest/garage/UIScreen/PitCarReview` | — | [doc](garage/get_rest_garage_UIScreen_PitCarReview.md) | — | To document |
-| GET | `/rest/garage/UIScreen/RepairAndRefuel` | — | [doc](garage/get_rest_garage_UIScreen_RepairAndRefuel.md) | — | To document |
-| GET | `/rest/garage/UIScreen/SessionSetup` | — | [doc](garage/get_rest_garage_UIScreen_SessionSetup.md) | — | To document |
-| GET | `/rest/garage/UIScreen/TireManagement` | — | [doc](garage/get_rest_garage_UIScreen_TireManagement.md) | — | To document |
-| GET | `/rest/garage/brakeinfo` | — | [doc](garage/get_rest_garage_brakeinfo.md) | — | To document |
-| GET | `/rest/garage/getPlayerGarageData` | Returns the player's current garage setup data. | [doc](garage/get_rest_garage_getPlayerGarageData.md) | — | To document |
-| GET | `/rest/garage/getVehicleCondition` | — | [doc](garage/get_rest_garage_getVehicleCondition.md) | — | To document |
-| GET | `/rest/garage/isRefreshInProgress` | — | [doc](garage/get_rest_garage_isRefreshInProgress.md) | — | To document |
-| GET | `/rest/garage/setup` | — | [doc](garage/get_rest_garage_setup.md) | — | To document |
-| GET | `/rest/garage/setup/notes/(.*)` | — | [doc](garage/get_rest_garage_setup_notes_%28.%2A%29.md) | — | To document |
-| GET | `/rest/garage/showOnlyRelevantSetups` | — | [doc](garage/get_rest_garage_showOnlyRelevantSetups.md) | — | To document |
-| GET | `/rest/garage/summary` | — | [doc](garage/get_rest_garage_summary.md) | — | To document |
-| GET | `/rest/garage/tireinfo` | — | [doc](garage/get_rest_garage_tireinfo.md) | — | To document |
+| GET | `/rest/garage/PitMenu/receivePitMenu` | Returns the current pit menu configuration for the player's vehicle. | [doc](garage/get_rest_garage_PitMenu_receivePitMenu.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/UIScreen/CarSetupOverview` | Returns car setup, weather, race-position, and session metadata for the setup overview screen. | [doc](garage/get_rest_garage_UIScreen_CarSetupOverview.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/UIScreen/CoopOverview` | Attempts to return coop overview data; the tested request was not available. | [doc](garage/get_rest_garage_UIScreen_CoopOverview.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/UIScreen/DriverHandOffStintEnd` | Returns current stint vehicle wearables and virtual energy data for the player's car. | [doc](garage/get_rest_garage_UIScreen_DriverHandOffStintEnd.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/UIScreen/DriverHandOffStintStart` | Returns the latest stint report and race-progress data at stint handoff start. | [doc](garage/get_rest_garage_UIScreen_DriverHandOffStintStart.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/UIScreen/PitCarReview` | Returns pit-car review data including weather, fuel, race progress, standings-related sections, and wearables. | [doc](garage/get_rest_garage_UIScreen_PitCarReview.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/UIScreen/RepairAndRefuel` | Returns repair and refuel data including pit recommendations, stop times, fuel, and wearables. | [doc](garage/get_rest_garage_UIScreen_RepairAndRefuel.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/UIScreen/SessionSetup` | Returns session setup data including class selection, grid state, selected car, and track metadata. | [doc](garage/get_rest_garage_UIScreen_SessionSetup.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/UIScreen/TireManagement` | Returns tire inventory, expected usage, compound conditions, wearables, and related race data. | [doc](garage/get_rest_garage_UIScreen_TireManagement.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/brakeinfo` | Returns brake information as an array of numeric values. | [doc](garage/get_rest_garage_brakeinfo.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/getPlayerGarageData` | Returns the player's current garage setup data. | [doc](garage/get_rest_garage_getPlayerGarageData.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/getVehicleCondition` | Returns fuel and vehicle-condition data. | [doc](garage/get_rest_garage_getVehicleCondition.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/isRefreshInProgress` | Returns whether a garage setup refresh is in progress. | [doc](garage/get_rest_garage_isRefreshInProgress.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/setup` | Returns the available garage setup entries. | [doc](garage/get_rest_garage_setup.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/setup/notes/(.*)` | Attempts to return notes for a setup; the tested path values were not available. | [doc](garage/get_rest_garage_setup_notes_%28.%2A%29.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/showOnlyRelevantSetups` | Returns whether only relevant setups are shown. | [doc](garage/get_rest_garage_showOnlyRelevantSetups.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/summary` | Returns garage summary data for the active setup and track. | [doc](garage/get_rest_garage_summary.md) | 1.5.0.2 | Verified |
+| GET | `/rest/garage/tireinfo` | Returns tire condition data for each wheel and the unit system. | [doc](garage/get_rest_garage_tireinfo.md) | 1.5.0.2 | Verified |
 | POST | `/rest/garage/(VM_.*)` | — | [doc](garage/post_rest_garage_%28VM_.%2A%29.md) | — | To document |
 | POST | `/rest/garage/(WM_.*)-(.*)` | — | [doc](garage/post_rest_garage_%28WM_.%2A%29-%28.%2A%29.md) | — | To document |
 | POST | `/rest/garage/PitMenu/loadPitMenu` | — | [doc](garage/post_rest_garage_PitMenu_loadPitMenu.md) | — | To document |

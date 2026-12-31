@@ -8,9 +8,9 @@ Returns the current pit menu configuration for the player's vehicle.
 
 Returns pitstop menu settings, used by TinyPedal to determine absolute fuel/energy refilling.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** In Session (active vehicle)
-- **Source:** [TinyPedal](https://github.com/TinyPedal/TinyPedal) (`tinypedal/adapter/lmu_restapi.py`), see [Sources & Acknowledgments](../../sources.md)
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** In Session (car stationary at the stand; tested state; other states not tested)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification; [TinyPedal](https://github.com/TinyPedal/TinyPedal), see [Sources & Acknowledgments](../../sources.md)
 
 ### Parameters
 
@@ -20,20 +20,29 @@ Returns pitstop menu settings, used by TinyPedal to determine absolute fuel/ener
 
 ### Response (`200 OK`)
 
-*(Full payload not yet captured; array structure and fields below are those observed in TinyPedal's `absolute_refilling`.)*
+Observed response excerpt (`Content-Type: text/plain`; sanitized):
 
 ```json
 [
   {
-    "name": "VIRTUAL ENERGY:",
-    "currentSetting": 100
-  },
-  {
-    "name": "FUEL:",
+    "PMC Value": 2,
     "currentSetting": 0,
+    "default": 0,
+    "name": "DAMAGE:",
     "settings": [
       {
-        "text": "50.0 L"
+        "text": "N/A"
+      }
+    ]
+  },
+  {
+    "PMC Value": 5,
+    "currentSetting": 0,
+    "default": 0,
+    "name": "DRIVER:",
+    "settings": [
+      {
+        "text": "Driver Name"
       }
     ]
   }
@@ -51,3 +60,8 @@ Returns pitstop menu settings, used by TinyPedal to determine absolute fuel/ener
 ### Notes & Edge Cases
 
 - Polled only when the player is in an active session (`active_only=True` in TinyPedal).
+
+- Direct observation during the stationary-race test returned 18 pit-menu entries; the example contains the first three.
+- Driver names appearing in pit-menu setting text were replaced with `Driver Name` for anonymization.
+
+Shared garage fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).
