@@ -117,7 +117,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/options/getAllHapticsDevices` | Returns available and selected haptics devices. | [doc](options/get_rest_options_getAllHapticsDevices.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/getAllResolutions` | Returns the display resolutions and refresh-rate values exposed by the game. | [doc](options/get_rest_options_getAllResolutions.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/getAllSoundDevices` | Returns available and selected sound devices. | [doc](options/get_rest_options_getAllSoundDevices.md) | 1.5.x (exact patch not exposed) | Verified |
-| GET | `/rest/options/getLanguage` | — | [doc](options/get_rest_options_getLanguage.md) | — | To document |
+| GET | `/rest/options/getLanguage` | Returns the current game language identifier. | [doc](options/get_rest_options_getLanguage.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/liveInputs` | — | [doc](options/get_rest_options_liveInputs.md) | — | To document |
 | GET | `/rest/options/occlusionCullingSupported` | — | [doc](options/get_rest_options_occlusionCullingSupported.md) | — | To document |
 | GET | `/rest/options/resetVRView` | — | [doc](options/get_rest_options_resetVRView.md) | — | To document |
