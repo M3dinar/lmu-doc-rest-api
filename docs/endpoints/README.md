@@ -11,7 +11,7 @@ Index of all endpoint documentation files, grouped by category.
 
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| GET | `/rest/sessions/?` | Returns session configuration settings for the current event. | [doc](sessions/get_rest_sessions_%3F.md) | — | To document |
+| GET | `/rest/sessions/?` | Returns session configuration settings for the current event. | [doc](sessions/get_rest_sessions_%3F.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/GetGameState` | Returns current game state and session geometry metadata. | [doc](sessions/get_rest_sessions_GetGameState.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/GetSessionsInfoForEvent` | — | [doc](sessions/get_rest_sessions_GetSessionsInfoForEvent.md) | — | To document |
 | GET | `/rest/sessions/SaveLoad/getSaveJSON` | — | [doc](sessions/get_rest_sessions_SaveLoad_getSaveJSON.md) | — | To document |
