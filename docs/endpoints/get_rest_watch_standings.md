@@ -40,7 +40,7 @@ Array of entries, one per vehicle. Observed on LMU 1.5.0.2: **44 entries** (Imol
     "countLapFlag": "COUNT_NEITHER",
     "currentSectorTime1": -1.0,
     "currentSectorTime2": -1.0,
-    "driverName": "Frederic Boisvert",
+    "driverName": "Driver Name",
     "drsActive": false,
     "estimatedLapTime": 93.1059799194336,
     "finishStatus": "FSTAT_NONE",
@@ -75,7 +75,6 @@ Array of entries, one per vehicle. Observed on LMU 1.5.0.2: **44 entries** (Imol
     "sector": "SECTOR1",
     "serverScored": true,
     "slotID": 0,
-    "steamID": 0,
     "timeBehindClassLeader": 1.7152137756347656,
     "timeBehindLeader": 0.0,
     "timeBehindNext": 0.0,
@@ -115,7 +114,7 @@ Array of entries, one per vehicle. Observed on LMU 1.5.0.2: **44 entries** (Imol
 | `[].timeBehindLeader` / `[].timeBehindNext` / `[].timeBehindClassLeader` | `number` | Time gaps to leaders | seconds (`float`) |
 | `[].bestLapSectorTime1` / `[].bestLapSectorTime2` / `[].bestSectorTime1` / `[].bestSectorTime2` / `[].currentSectorTime1` / `[].currentSectorTime2` / `[].lastSectorTime1` / `[].lastSectorTime2` | `number` | Sector timing values | seconds (`float`); `-1.0` when unset (observed) |
 | `[].lapDistance` / `[].pathLateral` / `[].trackEdge` / `[].pitLapDistance` | `number` | Distance / lateral / edge values | meters |
-| `[].qualification` / `[].penalties` / `[].inControl` / `[].steamID` | `integer` | Qualification position, penalty count, control state, Steam ID | observed `36`, `0`, `3`, `0` |
+| `[].qualification` / `[].penalties` / `[].inControl` | `integer` | Qualification position, penalty count, control state | observed `36`, `0`, `3` |
 | `[].drsActive` / `[].headlights` / `[].underYellow` / `[].inGarageStall` / `[].serverScored` | `boolean` | Various state flags | observed `false` / `true` |
 | `[].countLapFlag` / `[].finishStatus` | `string` | Lap counting and finish status | e.g. `"COUNT_NEITHER"`, `"FSTAT_NONE"` |
 | `[].attackMode` | `object` | `{ "remainingCount", "timeRemaining", "totalCount" }` | observed all `0` |
@@ -125,6 +124,7 @@ Array of entries, one per vehicle. Observed on LMU 1.5.0.2: **44 entries** (Imol
 
 ### Notes & Edge Cases
 
+- Examples are anonymized: driver/player names are replaced with placeholders and Steam IDs are removed.
 - Observed on a 44-vehicle replay (Imola RACE, LMU 1.5.0.2); entries are ordered by standing `position`.
 - Unset timing values are reported as `-1.0` (observed on sector/lap fields before the first lap).
 - While a replay is being watched, standings keep reporting the **live** session, not the replayed moment (measured by lmu-steward on 2026-08-08).

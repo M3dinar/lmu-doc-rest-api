@@ -27,7 +27,7 @@ Object whose keys are slot IDs (as strings) and whose values are arrays of entri
   "0": [
     {
       "carClass": "GT3",
-      "driverName": "Frederic Boisvert",
+      "driverName": "Driver Name",
       "finishStatus": "FSTAT_NONE",
       "lapTime": -1.0,
       "pitting": true,
@@ -57,5 +57,6 @@ Object whose keys are slot IDs (as strings) and whose values are arrays of entri
 
 ### Notes & Edge Cases
 
+- Examples are anonymized: driver names are replaced with placeholders.
 - The root object keys are stringified slot IDs; key order in the observed payload was not sorted numerically (`"0"`, `"1"`, `"10"`, `"11"`...).
 - Unset timing values are reported as `-1.0` (observed).

@@ -24,9 +24,9 @@ Array of incident entries. Observed on LMU 1.5.0.2: **137 entries** with the pat
 
 ```json
 [
-  { "contactWith": "Elijah Melnik", "et": 86.11, "player": "Michael Zoller" },
-  { "contactWith": "Harry Hanox", "et": 92.75, "player": "Jakub Adewzen" },
-  { "contactWith": "Immovable", "et": 164.75, "player": "Enzo Senatore" }
+  { "contactWith": "Driver B", "et": 86.11, "player": "Driver A" },
+  { "contactWith": "Driver D", "et": 92.75, "player": "Driver C" },
+  { "contactWith": "Immovable", "et": 164.75, "player": "Driver E" }
 ]
 ```
 
@@ -40,5 +40,6 @@ Array of incident entries. Observed on LMU 1.5.0.2: **137 entries** with the pat
 
 ### Notes & Edge Cases
 
+- Examples are anonymized: driver names are replaced with placeholders (`Driver A`, `Driver B`, ...).
 - `"Immovable"` appears as a `contactWith` value (observed) — presumably a contact with a fixed object rather than another car; exact semantics not determined.
 - Entries are ordered by increasing `et` in the observed payload.

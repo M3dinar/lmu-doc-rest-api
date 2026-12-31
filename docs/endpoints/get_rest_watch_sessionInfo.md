@@ -43,7 +43,7 @@ Observed payload (published by lmu-steward in `src/main/api/session.ts`):
   "numberOfVehicles": 20,
   "passwordProtected": false,
   "playerFileName": "Settings",
-  "playerName": "Bradley Drake",
+  "playerName": "Player Name",
   "raceCompletion": { "timeCompletion": -1.0 },
   "raining": 0.0,
   "sectorFlag": ["UNKNOWN", "UNKNOWN", "UNKNOWN"],
@@ -88,5 +88,6 @@ Observed payload (published by lmu-steward in `src/main/api/session.ts`):
 
 ### Notes & Edge Cases
 
+- The example payload is anonymized: the player name is replaced with a placeholder.
 - lmu-steward uses `trackName` and `session` to verify that the replay the game is showing matches the expected one; track names can differ between the API and replay metadata (measured 2026-08-10: `"Daytona International Speedway Road Course"` vs `DAYTONARC`).
 - While a replay is being watched, `currentEventTime` and standings keep reporting the **live** session, not the replayed moment (measured by lmu-steward on 2026-08-08).
