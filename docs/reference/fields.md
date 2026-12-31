@@ -90,6 +90,18 @@ Fields shared by `GET /rest/watch/standings`, `GET /rest/watch/standings/history
 
 Examples in this documentation must use anonymized data — driver/player names replaced with placeholders and personal identifiers (e.g. Steam IDs) removed. See [CONTRIBUTING](../../CONTRIBUTING.md).
 
+## Profile Fields
+
+Shared structures observed in the `/rest/profile` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| `name`, `nick` | `string` | Player name and nickname in profile payloads | Anonymized in examples |
+| `steamID` (profile payloads) | `string` | Steam identifier returned by profile endpoints | Redacted in examples; profile payloads use a string |
+| `language`, `nationality` | `string` | Profile language and nationality metadata | `english` observed for `language`; other identifiers redacted |
+| `authSessionTicket` | `string` | Authentication session ticket | Sensitive; redacted in examples |
+| Bare boolean response | `boolean` | Response body of `eacActive`, `firstRun`, and `inDevMode` | `true` observed for `eacActive`; `false` observed for the other two |
+
 ## Navigation Fields
 
 Shared structures observed in the `/navigation` GET responses (LMU 1.5.0.2).
@@ -102,4 +114,3 @@ Shared structures observed in the `/navigation` GET responses (LMU 1.5.0.2).
 | `loadingStatus.loadingData` | `string` | JSON-encoded loading data | A string containing `selectedCar` and `trackInfo`, not a nested object |
 | `loadingStatus.percentage` | `number` | Loading percentage value | `-1.0` observed |
 | `state` | `object` | Navigation and game-state metadata | Includes phase, session, state, mode, build, and user fields |
-

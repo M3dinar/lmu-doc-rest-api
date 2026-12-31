@@ -192,12 +192,12 @@ Index of all endpoint documentation files, grouped by category.
 
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| GET | `/rest/profile/` | — | [doc](profile/get_rest_profile.md) | — | To document |
-| GET | `/rest/profile/eacActive` | — | [doc](profile/get_rest_profile_eacActive.md) | — | To document |
-| GET | `/rest/profile/firstRun` | — | [doc](profile/get_rest_profile_firstRun.md) | — | To document |
-| GET | `/rest/profile/getAuthSessionTicket` | — | [doc](profile/get_rest_profile_getAuthSessionTicket.md) | — | To document |
-| GET | `/rest/profile/inDevMode` | — | [doc](profile/get_rest_profile_inDevMode.md) | — | To document |
-| GET | `/rest/profile/profileInfo/getProfileInfo` | Returns the player's profile information. | [doc](profile/get_rest_profile_profileInfo_getProfileInfo.md) | — | To document |
+| GET | `/rest/profile/` | Returns basic information for the active player profile. | [doc](profile/get_rest_profile.md) | 1.5.0.2 | Verified |
+| GET | `/rest/profile/eacActive` | Returns whether EAC is active. | [doc](profile/get_rest_profile_eacActive.md) | 1.5.0.2 | Verified |
+| GET | `/rest/profile/firstRun` | Returns whether the game is in its first-run state. | [doc](profile/get_rest_profile_firstRun.md) | 1.5.0.2 | Verified |
+| GET | `/rest/profile/getAuthSessionTicket` | Returns an authentication session ticket for the active profile. | [doc](profile/get_rest_profile_getAuthSessionTicket.md) | 1.5.0.2 | Verified |
+| GET | `/rest/profile/inDevMode` | Returns whether developer mode is active. | [doc](profile/get_rest_profile_inDevMode.md) | 1.5.0.2 | Verified |
+| GET | `/rest/profile/profileInfo/getProfileInfo` | Returns profile metadata for the active player. | [doc](profile/get_rest_profile_profileInfo_getProfileInfo.md) | 1.5.0.2 | Verified |
 | POST | `/rest/profile/DLC/viewDLC` | — | [doc](profile/post_rest_profile_DLC_viewDLC.md) | — | To document |
 | POST | `/rest/profile/profileInfo/setProfileInfo` | — | [doc](profile/post_rest_profile_profileInfo_setProfileInfo.md) | — | To document |
 
