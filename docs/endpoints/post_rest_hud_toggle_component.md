@@ -23,6 +23,10 @@ Toggles the visibility of one HUD element.
 
 Empty response body (`Content-Length: 0`).
 
+### Error Responses
+
+- **`400 Bad Request`** with a plain-text body `Invalid request` (`Content-Type: text/plain`) — observed on LMU 1.5.0.2 for components `hud` and `replayUI`, even though both are listed in lmu-steward's `constants.ts`. The endpoint validates the component name and rejects unsupported values.
+
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
@@ -34,4 +38,4 @@ Empty response body (`Content-Length: 0`).
 - **Verified on LMU 1.5.0.2:** `POST /rest/hud/toggle/speedo` with body `{}` returned `200 OK` and hid the speedometer; a second identical call brought it back — both confirmed visually. The endpoint is a toggle: sending it twice restores the initial state.
 - **Also verified on LMU 1.5.0.2:** `POST /rest/hud/toggle/trackMap` with body `{}` toggles the track map. Observed sequence: first call returned `200 OK` with no immediate visible change, second call hid the map, third call brought it back — all confirmed visually. Allow for a possible delay before the first call's effect becomes visible.
 - lmu-steward does **not** send `all` to this endpoint: a payload `{ all: boolean }` is routed to `POST /rest/sessions/setHudOnWatchScreen` + `POST /rest/watch/replay/setReplayUIVisible` instead.
-- The `component` values above are the ones declared in lmu-steward's constants; `speedo` and `trackMap` have been exercised so far. `hud` and `replayUI` remain untested.
+- The `component` values above are the ones declared in lmu-steward's constants; `speedo` and `trackMap` are accepted and verified, while `hud` and `replayUI` are rejected with `400 Invalid request` (observed on LMU 1.5.0.2).
