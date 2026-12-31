@@ -39,5 +39,6 @@ Array of geometry points. Observed on LMU 1.5.0.2 (Imola): **1417 points**, abou
 
 ### Notes & Edge Cases
 
+- The **x-z projection** of the points (y axis is altitude) reproduces the circuit outline as displayed in the in-game track map — shape and orientation verified against Imola on LMU 1.5.0.2.
 - NeoPedal reports that this endpoint returns `null` outside a session/replay; that case was not re-observed on LMU 1.5.0.2.
 - The `type` values do not form a small enum in the observed payload — many distinct values were present; their meaning is undetermined.
