@@ -36,4 +36,4 @@ Empty response body (`Content-Length: 0`).
 ### Notes & Edge Cases
 
 - **Verified on LMU 1.5.0.2:** `setCameraByName/CockpitSide` and `setCameraByName/RoofCam` both returned `200 OK` and switched the selectable camera — `getCameraInfo` showed `cameraName` alternating `ONBOARD01` ↔ `ONBOARD00` with `selectableCameraName` alternating `CockpitSide` ↔ `RoofCam`.
-- The accepted values are the `selectableCameraName` values, not the `cameraName` values; the exact list of selectable names is not enumerated by any endpoint observed so far.
+- The accepted values are the `selectableCameraName` values, not the `cameraName` values. Observed accepted values on LMU 1.5.0.2: `Cockpit`, `BonnetCamera`, `Swingman`, `NoseCamera`, `TracksideCycle`, `CycleGroup1`–`CycleGroup4`, `RoofCam`, `CockpitSide`, `Dashcam`, `Mirror`, `FrontBumper`, `RearBumper`, `ReverseRoofCamera`. `ONBOARD07` has an empty `selectableCameraName` and was not tested with this endpoint.

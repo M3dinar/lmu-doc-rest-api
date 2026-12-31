@@ -40,3 +40,28 @@ Returns information about the currently active camera in live sessions or replay
 
 - Answers in both live sessions and replays.
 - Note: `"TracksideCycle"` is mapped to `"Trackside"` when calling `setCamera` in NeoPedal.
+- `cameraName` changes by itself as the trackside director cycles through its angles (lmu-steward); don't key UI state on it.
+
+### Observed camera inventory (LMU 1.5.0.2, Imola replay)
+
+Enumerated by stepping `setCamera` with `direction: 1` and reading this endpoint after each call.
+
+| Group (`currentCameraGroup`) | `cameraName` | `selectableCameraName` |
+| :--- | :--- | :--- |
+| `Driving` | `COCKPIT` | `Cockpit` |
+| `Driving` | `TVCOCKPIT` | `BonnetCamera` |
+| `Driving` | `SWINGMAN` | `Swingman` |
+| `Driving` | `NOSECAM` | `NoseCamera` |
+| `TracksideCycle` | `TRACKING006` (varies) | `TracksideCycle` |
+| `Trackside` | `TRACKING007` (varies) | `CycleGroup1` |
+| `Trackside` | `TRACKING022` (varies) | `CycleGroup2` |
+| `Trackside` | `TRACKING034` (varies) | `CycleGroup3` |
+| `Trackside` | `TRACKING039` (varies) | `CycleGroup4` |
+| `Onboard` | `ONBOARD00` | `RoofCam` |
+| `Onboard` | `ONBOARD01` | `CockpitSide` |
+| `Onboard` | `ONBOARD02` | `Dashcam` |
+| `Onboard` | `ONBOARD03` | `Mirror` |
+| `Onboard` | `ONBOARD04` | `FrontBumper` |
+| `Onboard` | `ONBOARD05` | `RearBumper` |
+| `Onboard` | `ONBOARD06` | `ReverseRoofCamera` |
+| `Onboard` | `ONBOARD07` | *(empty string observed)* |

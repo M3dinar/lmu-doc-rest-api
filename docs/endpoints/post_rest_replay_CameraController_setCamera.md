@@ -35,3 +35,4 @@ Empty response body (`Content-Length: 0`).
 - The endpoint answers `200` to any well-formed body — a bogus `cameraGroup` and `{}` both do — so a success reply means the request was accepted, never that the camera moved. Check `getCameraInfo` to confirm the effect.
 - `TracksideCycle` (the group reported by `getCameraInfo`) is called `Trackside` in this request body (NeoPedal mapping).
 - Despite its `/rest/replay/` prefix, this endpoint also works during live sessions.
+- The full camera inventory per group (names and selectable names) is listed in `getCameraInfo`.
