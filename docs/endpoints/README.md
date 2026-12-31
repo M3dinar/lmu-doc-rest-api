@@ -77,7 +77,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/garage/UIScreen/CoopOverview` | Attempts to return coop overview data; the tested request was not available. | [doc](garage/get_rest_garage_UIScreen_CoopOverview.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/UIScreen/DriverHandOffStintEnd` | Returns current stint vehicle wearables and virtual energy data for the player's car. | [doc](garage/get_rest_garage_UIScreen_DriverHandOffStintEnd.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/UIScreen/DriverHandOffStintStart` | Returns the latest stint report and race-progress data at stint handoff start. | [doc](garage/get_rest_garage_UIScreen_DriverHandOffStintStart.md) | 1.5.0.2 | Verified |
-| GET | `/rest/garage/UIScreen/PitCarReview` | — | [doc](garage/get_rest_garage_UIScreen_PitCarReview.md) | — | To document |
+| GET | `/rest/garage/UIScreen/PitCarReview` | Returns pit-car review data including weather, fuel, race progress, standings-related sections, and wearables. | [doc](garage/get_rest_garage_UIScreen_PitCarReview.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/UIScreen/RepairAndRefuel` | — | [doc](garage/get_rest_garage_UIScreen_RepairAndRefuel.md) | — | To document |
 | GET | `/rest/garage/UIScreen/SessionSetup` | — | [doc](garage/get_rest_garage_UIScreen_SessionSetup.md) | — | To document |
 | GET | `/rest/garage/UIScreen/TireManagement` | — | [doc](garage/get_rest_garage_UIScreen_TireManagement.md) | — | To document |
