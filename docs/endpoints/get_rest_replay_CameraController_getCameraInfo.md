@@ -34,7 +34,7 @@ Returns information about the currently active camera in live sessions or replay
 | :--- | :--- | :--- | :--- |
 | `cameraName` | `string` | Active camera identifier | e.g. `"ONBOARD03"`, `"TRACKING001"` |
 | `currentCameraGroup` | `string` | Active camera group | e.g. `"Onboard"`, `"TracksideCycle"` |
-| `selectableCameraName` | `string` | Selectable camera group/name | e.g. `"TracksideCycle"` |
+| `selectableCameraName` | `string` | Selectable camera group/name | e.g. `"TracksideCycle"`, `"RoofCam"`, `"CockpitSide"` (observed on LMU 1.5.0.2) |
 
 ### Notes & Edge Cases
 
