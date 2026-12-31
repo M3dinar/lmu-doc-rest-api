@@ -1,16 +1,16 @@
 # `GET /rest/garage/UIScreen/CoopOverview`
 
-Brief description of what this endpoint does.
+Attempts to return coop overview data; the tested request was not available.
 
 ---
 
 ## `GET /rest/garage/UIScreen/CoopOverview`
 
-Short description of what this endpoint returns or does.
+Attempts to return coop overview data; the tested request was not available.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** In Session (car stationary at the stand; tested state; other states not tested)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
 ### Parameters
 
@@ -18,21 +18,23 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
+### Response (`404 Not Found`)
 
-### Response (`200 OK`)
+Observed response:
 
+```text
+Empty body (Content-Length: 0)
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | No response fields were returned | Empty body |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- The observed response was `404 Not Found` with an empty body and no content type.
+- The game was in a solo race with the car stationary at the stand; behavior in coop or other UI states was not established.
+
+Shared garage fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).
