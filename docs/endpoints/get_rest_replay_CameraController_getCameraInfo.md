@@ -65,3 +65,5 @@ Enumerated by stepping `setCamera` with `direction: 1` and reading this endpoint
 | `Onboard` | `ONBOARD05` | `RearBumper` |
 | `Onboard` | `ONBOARD06` | `ReverseRoofCamera` |
 | `Onboard` | `ONBOARD07` | *(empty string observed)* |
+
+- Shared field definitions, enum values, units, sentinels, and response conventions: see [fields.md](../reference/fields.md) and [enums.md](../reference/enums.md).

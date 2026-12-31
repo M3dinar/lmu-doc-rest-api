@@ -91,3 +91,5 @@ Observed payload (published by lmu-steward in `src/main/api/session.ts`):
 - The example payload is anonymized: the player name is replaced with a placeholder.
 - lmu-steward uses `trackName` and `session` to verify that the replay the game is showing matches the expected one; track names can differ between the API and replay metadata (measured 2026-08-10: `"Daytona International Speedway Road Course"` vs `DAYTONARC`).
 - While a replay is being watched, `currentEventTime` and standings keep reporting the **live** session, not the replayed moment (measured by lmu-steward on 2026-08-08).
+
+- Shared field definitions, enum values, units, sentinels, and response conventions: see [fields.md](../reference/fields.md) and [enums.md](../reference/enums.md).

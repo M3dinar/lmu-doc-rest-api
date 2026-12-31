@@ -130,3 +130,5 @@ Array of entries, one per vehicle. Observed on LMU 1.5.0.2: **44 entries** (Imol
 - While a replay is being watched, standings keep reporting the **live** session, not the replayed moment (measured by lmu-steward on 2026-08-08).
 - Online servers assign each car in a split its own `carNumber` regardless of the livery number.
 - For online custom liveries, `fullTeamName` reflects the team name chosen by the players.
+
+- Shared field definitions, enum values, units, sentinels, and response conventions: see [fields.md](../reference/fields.md) and [enums.md](../reference/enums.md).

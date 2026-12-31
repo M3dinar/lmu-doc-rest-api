@@ -43,3 +43,5 @@ Array of incident entries. Observed on LMU 1.5.0.2: **137 entries** with the pat
 - Examples are anonymized: driver names are replaced with placeholders (`Driver A`, `Driver B`, ...).
 - `"Immovable"` appears as a `contactWith` value (observed) — presumably a contact with a fixed object rather than another car; exact semantics not determined.
 - Entries are ordered by increasing `et` in the observed payload.
+
+- Shared field definitions, enum values, units, sentinels, and response conventions: see [fields.md](../reference/fields.md) and [enums.md](../reference/enums.md).

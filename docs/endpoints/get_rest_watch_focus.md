@@ -33,3 +33,5 @@ Returns the integer slot ID of the focused vehicle, or `-1` when outside a sessi
 ### Notes & Edge Cases
 
 - Answers even outside an active session (`-1`), making it useful as a lightweight check that the game is running.
+
+- Shared field definitions, enum values, units, sentinels, and response conventions: see [fields.md](../reference/fields.md) and [enums.md](../reference/enums.md).

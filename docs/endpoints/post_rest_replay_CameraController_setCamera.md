@@ -36,3 +36,5 @@ Empty response body (`Content-Length: 0`).
 - `TracksideCycle` (the group reported by `getCameraInfo`) is called `Trackside` in this request body (NeoPedal mapping).
 - Despite its `/rest/replay/` prefix, this endpoint also works during live sessions.
 - The full camera inventory per group (names and selectable names) is listed in `getCameraInfo`.
+
+- Shared field definitions, enum values, units, sentinels, and response conventions: see [fields.md](../reference/fields.md) and [enums.md](../reference/enums.md).

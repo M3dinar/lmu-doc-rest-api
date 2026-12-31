@@ -1,0 +1,91 @@
+# Shared Fields & Conventions
+
+Common field definitions, enum values, units, sentinel values, and response conventions observed across the LMU REST API (LMU 1.5.0.2 unless noted).
+
+For replay VCR commands and general units, see [Enums & Reference Values](enums.md).
+
+## Vehicle & Standings Fields
+
+Fields shared by `GET /rest/watch/standings`, `GET /rest/watch/standings/history`, and related payloads.
+
+| Field | Type | Description | Observed values |
+| :--- | :--- | :--- | :--- |
+| `slotID` | `integer` | Vehicle slot identifier — matches `GET /rest/watch/focus` and `PUT /rest/watch/focus/{slotid}` | `0`–`43` observed (44 vehicles) |
+| `position` | `integer` | Standing position | `int` |
+| `driverName` | `string` | Driver name — anonymized in examples | `string` |
+| `vehicleName` | `string` | Full vehicle / livery name | e.g. `"Z06GT3R Custom Team 2025 #397"` |
+| `vehicleFilename` | `string` | Vehicle file identifier | e.g. `"397_25_Z06GT3R"` |
+| `carId` | `string` | Car identifier hash | `string` |
+| `carNumber` | `string` | Car number assigned by the game/server | e.g. `"1"` |
+| `carClass` | `string` | Vehicle class — see enum values below | `"GT3"`, `"LMP2_ELMS"` observed |
+| `fullTeamName` | `string` | Team name displayed by the game | `string` |
+| `focus` / `hasFocus` | `boolean` | Whether this car is focused on camera | observed `false` |
+| `player` | `boolean` | Whether this entry is the local player | observed `false` |
+| `flag` | `string` | Current flag | `"GREEN"` observed |
+| `sector` | `string` | Current sector | `"SECTOR1"` observed |
+| `gamePhase` | `string` / `number` | Game phase — **string in standings** (e.g. `"FORMATION"`), **number in `sessionInfo`** (e.g. `9`) | observed both |
+| `pitState` / `pitGroup` / `pitting` / `pitstops` | `string` / `string` / `boolean` / `integer` | Pit state, pit group, pitting flag, pit stop count | `"NONE"`, `"Group24"` observed |
+| `fuelFraction` / `veFraction` | `number` | Fuel / vehicle fraction | `0.0`–`1.0` observed |
+| `lapsCompleted` / `lapsBehindLeader` / `lapsBehindNext` / `lapsBehindClassLeader` | `integer` | Lap counters and gaps in laps | `int` |
+| `lapStartET` / `timeIntoLap` / `estimatedLapTime` / `lastLapTime` / `bestLapTime` | `number` | Lap timing values | seconds (`float`) |
+| `timeBehindLeader` / `timeBehindNext` / `timeBehindClassLeader` | `number` | Time gaps to leaders | seconds (`float`) |
+| Sector timing fields (`bestLapSectorTime1/2`, `bestSectorTime1/2`, `currentSectorTime1/2`, `lastSectorTime1/2`) | `number` | Sector timing values | seconds (`float`); `-1.0` when unset |
+| `lapDistance` / `pathLateral` / `trackEdge` / `pitLapDistance` | `number` | Distance / lateral / edge values | meters |
+| `qualification` / `penalties` / `inControl` | `integer` | Qualification position, penalty count, control state | observed `36`, `0`, `3` |
+| `drsActive` / `headlights` / `underYellow` / `inGarageStall` / `serverScored` | `boolean` | Various state flags | observed `false` / `true` |
+| `countLapFlag` / `finishStatus` | `string` | Lap counting and finish status | `"COUNT_NEITHER"`, `"FSTAT_NONE"` observed |
+| `attackMode` | `object` | `{ "remainingCount", "timeRemaining", "totalCount" }` | observed all `0` |
+| `carPosition` | `object` | `{ "type", "x", "y", "z" }` | position coordinates |
+| `carVelocity` / `carAcceleration` | `object` | `{ "velocity", "x", "y", "z" }` | observed all `0.0` |
+| `upgradePack` | `string` | Upgrade pack identifier | hex string observed |
+| `steamID` | `integer` | Steam ID — **removed from examples for anonymization** | see [CONTRIBUTING](../../CONTRIBUTING.md) |
+
+## Common Enum Values
+
+| Field | Observed values |
+| :--- | :--- |
+| `carClass` | `GT3`, `LMP2_ELMS` |
+| `flag` | `GREEN` |
+| `sector` | `SECTOR1` |
+| `finishStatus` | `FSTAT_NONE` |
+| `countLapFlag` | `COUNT_NEITHER` |
+| `pitState` | `NONE` |
+| `gamePhase` (standings) | `FORMATION` (string); `sessionInfo` reports a number instead |
+
+## Camera Groups, Names & Selectable Names
+
+- **Camera groups** (`currentCameraGroup`): `Driving`, `Trackside`, `Onboard`, `TracksideCycle`.
+- **`cameraName` identifiers**: `COCKPIT`, `TVCOCKPIT`, `SWINGMAN`, `NOSECAM`, `TRACKINGxxx` (changes by itself as the trackside director cycles), `ONBOARD00`–`ONBOARD07`.
+- **`selectableCameraName` values** (accepted by `setCameraByName`): `Cockpit`, `BonnetCamera`, `Swingman`, `NoseCamera`, `TracksideCycle`, `CycleGroup1`–`CycleGroup4`, `RoofCam`, `CockpitSide`, `Dashcam`, `Mirror`, `FrontBumper`, `RearBumper`, `ReverseRoofCamera`. `ONBOARD07` has an empty `selectableCameraName`.
+- **`setCamera` body**: `{"cameraGroup": "Driving" | "Trackside" | "Onboard", "direction": -1 | 1}`. `direction`: `-1` steps back, `1` steps forward, `0` advances (does not step back).
+- Full per-group inventory: see `get_rest_replay_CameraController_getCameraInfo.md`.
+
+## HUD Components
+
+- **Accepted by `POST /rest/hud/toggle/{component}`** (verified 1.5.0.2): `speedo`, `trackMap`.
+- **Rejected** (`400 Invalid request`): `hud`, `replayUI`, `all`.
+- **`GET /rest/hud` fields** (booleans): `chat`, `mfd`, `speedo`, `timing`, `trackMap` — reflects component visibility and can be used to read toggle states.
+- Global UI toggle goes through `POST /rest/sessions/setHudOnWatchScreen` + `POST /rest/watch/replay/setReplayUIVisible` with the same boolean.
+
+## Units & Sentinel Values
+
+- **Times / durations / lap times**: seconds (`float`).
+- **Distances**: meters (`float`).
+- **`-1.0`**: unset timing value (sector/lap fields before first lap).
+- **`-1`**: no focused slot / outside a session (`GET /rest/watch/focus`).
+- **`4294967295`**: max uint32, observed as unset `maximumLaps` in `sessionInfo`.
+
+## Response Conventions & Status Codes
+
+- **Mutating endpoints** return `200 OK` with an **empty body** (`Content-Length: 0`) in all observed cases.
+- **Explicit body required**: mutating endpoints expect an explicit body (`{}` or a boolean). Requests without a body were refused (`400`) or left the request hanging — one case crashed the game (see endpoint notes).
+- **`400 Bad Request` plain-text bodies observed**:
+  - `Invalid request` — `hud/toggle` with unsupported component (`hud`, `replayUI`, `all`).
+  - `Invalid camera name` — `setCameraByName` with a `cameraName` identifier instead of a selectable name.
+  - `Cannot check replay status when not in a session` — `GET /rest/replay/isActive` outside a session.
+- **Content-Type quirks**: `GET /rest/hud` returns JSON with **`Content-Type: text/plain`**; most other JSON responses use `application/json`.
+- `GET /rest/watch/play/{id}` returns a bare integer result code (observed `7`; meaning undetermined).
+
+## Anonymization
+
+Examples in this documentation must use anonymized data — driver/player names replaced with placeholders and personal identifiers (e.g. Steam IDs) removed. See [CONTRIBUTING](../../CONTRIBUTING.md).

@@ -60,3 +60,5 @@ Object whose keys are slot IDs (as strings) and whose values are arrays of entri
 - Examples are anonymized: driver names are replaced with placeholders.
 - The root object keys are stringified slot IDs; key order in the observed payload was not sorted numerically (`"0"`, `"1"`, `"10"`, `"11"`...).
 - Unset timing values are reported as `-1.0` (observed).
+
+- Shared field definitions, enum values, units, sentinels, and response conventions: see [fields.md](../reference/fields.md) and [enums.md](../reference/enums.md).

@@ -44,3 +44,5 @@ Shared enums, status codes, and units observed across the LMU REST API.
   - `VCRCOMMAND_SLOW` (`SLOW`)
   - `VCRCOMMAND_PLAY` (`PLAY`)
   - `VCRCOMMAND_FORWARDSCAN` (`FORWARD_SCAN`)
+
+- Shared field definitions, camera/HUD enums, sentinel values, and response conventions: see [fields.md](fields.md).
