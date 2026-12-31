@@ -14,7 +14,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/sessions/?` | Returns session configuration settings for the current event. | [doc](sessions/get_rest_sessions_%3F.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/GetGameState` | Returns current game state and session geometry metadata. | [doc](sessions/get_rest_sessions_GetGameState.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/GetSessionsInfoForEvent` | Returns the sessions scheduled for the current event. | [doc](sessions/get_rest_sessions_GetSessionsInfoForEvent.md) | 1.5.0.2 | Verified |
-| GET | `/rest/sessions/SaveLoad/getSaveJSON` | — | [doc](sessions/get_rest_sessions_SaveLoad_getSaveJSON.md) | — | To document |
+| GET | `/rest/sessions/SaveLoad/getSaveJSON` | Returns the current session save data as JSON. | [doc](sessions/get_rest_sessions_SaveLoad_getSaveJSON.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/amount` | — | [doc](sessions/get_rest_sessions_amount.md) | — | To document |
 | GET | `/rest/sessions/getAllVehicles` | Returns the list of all available vehicles. | [doc](sessions/get_rest_sessions_getAllVehicles.md) | — | To document |
 | GET | `/rest/sessions/getTracksAll` | Returns the list of all available tracks and layouts. | [doc](sessions/get_rest_sessions_getTracksAll.md) | 1.3 | Verified |
