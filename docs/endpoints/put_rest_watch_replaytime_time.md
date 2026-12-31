@@ -33,3 +33,4 @@ No response payload is read by the only known client (lmu-steward): it checks on
 - **Inert while replay is not active:** measured by lmu-steward (2026-08-08) — at the live edge the endpoint answers `200` but **does nothing**. A seek sent before entering replay mode (`POST /rest/replay/toggleactive`) silently fails.
 - Seeking alone rewinds the clock but leaves the camera wherever it was; lmu-steward sends `PUT /rest/watch/focus/{slotId}` **after** the seek so the camera ends up on the right car.
 - lmu-steward's rewatch sequence is: read `GET /rest/replay/isActive` → toggle if live → seek → focus, in that order.
+- **Empty body warning (observed on LMU 1.5.0.2):** requests sent **without a body** were refused with `400 Bad Request` (empty response body), and one request hung without any response. An explicit body (e.g. `{}` with `Content-Type: application/json`) is recommended — this was not yet verified for this endpoint.

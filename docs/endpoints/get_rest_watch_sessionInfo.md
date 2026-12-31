@@ -8,9 +8,9 @@ Returns information about the session the game is currently showing (live sessio
 
 Returns a JSON object describing the current session: track, session type, times, weather, players, flags.
 
-- **Verified on LMU version:** `TBD`
+- **Verified on LMU version:** `1.5.0.2`
 - **Game state required:** Any (live session or replay)
-- **Source:** [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/main/api/session.ts`, `src/main/api/replay.ts`), see [Sources & Acknowledgments](../sources.md)
+- **Source:** Direct observation (LMU 1.5.0.2) and [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/main/api/session.ts`, `src/main/api/replay.ts`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
