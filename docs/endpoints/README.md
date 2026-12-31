@@ -115,7 +115,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/options/commandline` | Returns the command line used to launch the game. | [doc](options/get_rest_options_commandline.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/display` | Returns display, graphics, and related video option entries. | [doc](options/get_rest_options_display.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/getAllHapticsDevices` | Returns available and selected haptics devices. | [doc](options/get_rest_options_getAllHapticsDevices.md) | 1.5.x (exact patch not exposed) | Verified |
-| GET | `/rest/options/getAllResolutions` | — | [doc](options/get_rest_options_getAllResolutions.md) | — | To document |
+| GET | `/rest/options/getAllResolutions` | Returns the display resolutions and refresh-rate values exposed by the game. | [doc](options/get_rest_options_getAllResolutions.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/getAllSoundDevices` | — | [doc](options/get_rest_options_getAllSoundDevices.md) | — | To document |
 | GET | `/rest/options/getLanguage` | — | [doc](options/get_rest_options_getLanguage.md) | — | To document |
 | GET | `/rest/options/liveInputs` | — | [doc](options/get_rest_options_liveInputs.md) | — | To document |
