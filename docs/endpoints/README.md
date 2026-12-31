@@ -19,7 +19,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/sessions/getAllVehicles` | Returns the list of available vehicles. | [doc](sessions/get_rest_sessions_getAllVehicles.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/getTracksAll` | Returns the list of available tracks and layouts. | [doc](sessions/get_rest_sessions_getTracksAll.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/getTracksInSeries` | Returns the tracks and layouts in the current series. | [doc](sessions/get_rest_sessions_getTracksInSeries.md) | 1.5.0.2 | Verified |
-| GET | `/rest/sessions/opponents` | — | [doc](sessions/get_rest_sessions_opponents.md) | — | To document |
+| GET | `/rest/sessions/opponents` | Returns opponent identifiers and driver names. | [doc](sessions/get_rest_sessions_opponents.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/opponents/all` | — | [doc](sessions/get_rest_sessions_opponents_all.md) | — | To document |
 | GET | `/rest/sessions/restartStintAvailable` | — | [doc](sessions/get_rest_sessions_restartStintAvailable.md) | — | To document |
 | GET | `/rest/sessions/weather` | Returns weather forecast data for Practice, Qualify, and Race sessions. | [doc](sessions/get_rest_sessions_weather.md) | — | To document |
