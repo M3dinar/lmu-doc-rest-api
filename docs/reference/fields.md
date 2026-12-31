@@ -90,6 +90,24 @@ Fields shared by `GET /rest/watch/standings`, `GET /rest/watch/standings/history
 
 Examples in this documentation must use anonymized data — driver/player names replaced with placeholders and personal identifiers (e.g. Steam IDs) removed. See [CONTRIBUTING](../../CONTRIBUTING.md).
 
+## Session Fields
+
+Shared structures observed in the `/rest/sessions` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| Session option entry | `object` | Setting value and UI metadata returned by `/rest/sessions/?` | Contains `currentValue`, `numStepsTotal`, `settingID`, `stringValue`, `uiSelectionType`, and `valueType` |
+| `currentValue`, `numStepsTotal`, `settingID` | `number` / `integer` | Numeric setting value and metadata | Observed on session option entries |
+| `stringValue`, `uiSelectionType`, `valueType` | `string` | Display value, selector type, and value type | `Arrow`, `Switch`, `LONG`, and `FLOAT` observed |
+| `scheduledSessions` | `array` | Sessions scheduled for the current event | Entries contain `airTemp`, `lengthTime`, `name`, and `rainChance` |
+| Save JSON top level | `object` | Current session save data | 32 top-level entries observed; nested player/AI data omitted from examples |
+| `SessionPreset`, `playerVehicle` | `object` | Nested save session and vehicle data | Present in the full response; contents redacted in examples |
+| `Weather`, `aiVehicles` | `array` | Save weather and AI vehicle arrays | Arrays observed; `aiVehicles` was empty in the tested snapshot |
+| Vehicle entry | `object` | Vehicle metadata returned by `getAllVehicles` | Display field is `vehicle`; identifiers, signatures, paths, and driver names are redacted in examples |
+| Track entry | `object` | Track/layout metadata returned by track GET endpoints | Includes scene, event, venue, default session, and weather fields; identifiers/assets redacted |
+| Opponent entry | `object` | Opponent metadata | `id` is an integer and `name` is a string; both anonymized in examples |
+| `isRestartStintActionAvailable` | `boolean` | Restart-action availability | `false` observed |
+
 ## Options Fields
 
 Shared structures observed in the `/rest/options` GET responses (LMU 1.5.0.2).

@@ -11,18 +11,18 @@ Index of all endpoint documentation files, grouped by category.
 
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| GET | `/rest/sessions/?` | Returns session configuration settings for the current event. | [doc](sessions/get_rest_sessions_%3F.md) | — | To document |
+| GET | `/rest/sessions/?` | Returns session configuration settings for the current event. | [doc](sessions/get_rest_sessions_%3F.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/GetGameState` | Returns current game state and session geometry metadata. | [doc](sessions/get_rest_sessions_GetGameState.md) | 1.5.0.2 | Verified |
-| GET | `/rest/sessions/GetSessionsInfoForEvent` | — | [doc](sessions/get_rest_sessions_GetSessionsInfoForEvent.md) | — | To document |
-| GET | `/rest/sessions/SaveLoad/getSaveJSON` | — | [doc](sessions/get_rest_sessions_SaveLoad_getSaveJSON.md) | — | To document |
-| GET | `/rest/sessions/amount` | — | [doc](sessions/get_rest_sessions_amount.md) | — | To document |
-| GET | `/rest/sessions/getAllVehicles` | Returns the list of all available vehicles. | [doc](sessions/get_rest_sessions_getAllVehicles.md) | — | To document |
-| GET | `/rest/sessions/getTracksAll` | Returns the list of all available tracks and layouts. | [doc](sessions/get_rest_sessions_getTracksAll.md) | 1.3 | Verified |
-| GET | `/rest/sessions/getTracksInSeries` | — | [doc](sessions/get_rest_sessions_getTracksInSeries.md) | — | To document |
-| GET | `/rest/sessions/opponents` | — | [doc](sessions/get_rest_sessions_opponents.md) | — | To document |
-| GET | `/rest/sessions/opponents/all` | — | [doc](sessions/get_rest_sessions_opponents_all.md) | — | To document |
-| GET | `/rest/sessions/restartStintAvailable` | — | [doc](sessions/get_rest_sessions_restartStintAvailable.md) | — | To document |
-| GET | `/rest/sessions/weather` | Returns weather forecast data for Practice, Qualify, and Race sessions. | [doc](sessions/get_rest_sessions_weather.md) | — | To document |
+| GET | `/rest/sessions/GetSessionsInfoForEvent` | Returns the sessions scheduled for the current event. | [doc](sessions/get_rest_sessions_GetSessionsInfoForEvent.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/SaveLoad/getSaveJSON` | Returns the current session save data as JSON. | [doc](sessions/get_rest_sessions_SaveLoad_getSaveJSON.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/amount` | Returns session counts by session type. | [doc](sessions/get_rest_sessions_amount.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/getAllVehicles` | Returns the list of available vehicles. | [doc](sessions/get_rest_sessions_getAllVehicles.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/getTracksAll` | Returns the list of available tracks and layouts. | [doc](sessions/get_rest_sessions_getTracksAll.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/getTracksInSeries` | Returns the tracks and layouts in the current series. | [doc](sessions/get_rest_sessions_getTracksInSeries.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/opponents` | Returns opponent identifiers and driver names. | [doc](sessions/get_rest_sessions_opponents.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/opponents/all` | Returns opponent identifiers and driver names. | [doc](sessions/get_rest_sessions_opponents_all.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/restartStintAvailable` | Returns whether a stint restart action is available. | [doc](sessions/get_rest_sessions_restartStintAvailable.md) | 1.5.0.2 | Verified |
+| GET | `/rest/sessions/weather` | Returns weather forecast data for Practice, Qualify, and Race sessions. | [doc](sessions/get_rest_sessions_weather.md) | 1.5.0.2 | Verified |
 | POST | `/rest/sessions/Championship/getCurrentChampTemplate` | — | [doc](sessions/post_rest_sessions_Championship_getCurrentChampTemplate.md) | — | To document |
 | POST | `/rest/sessions/Championship/getGrid` | — | [doc](sessions/post_rest_sessions_Championship_getGrid.md) | — | To document |
 | POST | `/rest/sessions/Championship/setCurrentChampionshipTemplate` | — | [doc](sessions/post_rest_sessions_Championship_setCurrentChampionshipTemplate.md) | — | To document |

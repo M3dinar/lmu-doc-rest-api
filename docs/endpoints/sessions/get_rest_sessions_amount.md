@@ -1,16 +1,16 @@
 # `GET /rest/sessions/amount`
 
-Brief description of what this endpoint does.
+Returns session counts by session type.
 
 ---
 
 ## `GET /rest/sessions/amount`
 
-Short description of what this endpoint returns or does.
+Returns session counts by session type.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Any (tested during solo AI race; inactive behavior not retested)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
 ### Parameters
 
@@ -18,21 +18,28 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+Observed response (`Content-Type: text/plain`):
+
+```json
+{
+  "PRACTICE": 0,
+  "QUALIFY": 0,
+  "RACE": 1,
+  "WARMUP": 0
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `PRACTICE` / `QUALIFY` / `RACE` / `WARMUP` | `integer` | Count for each session type | Observed `0`, `0`, `1`, and `0` respectively |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Counts are a point-in-time snapshot taken during the solo AI race.
+- The response uses `Content-Type: text/plain` despite containing JSON.
+
+Shared session fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).

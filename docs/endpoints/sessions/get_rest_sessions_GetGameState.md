@@ -23,17 +23,17 @@ Returns current game state information, including session phase, driving/monitor
 ```json
 {
   "MultiStintState": "DRIVING",
-  "PitEntryDist": 523.393798828125,
+  "PitEntryDist": 1341.09375,
   "PitState": "NONE",
   "closeestWeatherNode": {
     "Duration": 0,
-    "Humidity": 60,
+    "Humidity": 40,
     "RainChance": 0,
-    "Sky": 2,
+    "Sky": 1,
     "StartTime": 0,
-    "Temperature": 20,
-    "WindDirection": 3,
-    "WindSpeed": 8
+    "Temperature": 23,
+    "WindDirection": 7,
+    "WindSpeed": 12
   },
   "exitGarageState": "None",
   "gamePhase": "GPHASE_FORMATION",
@@ -44,7 +44,7 @@ Returns current game state information, including session phase, driving/monitor
   "playerVehicleLoaded": true,
   "raceFinished": false,
   "teamVehicleState": "IN CONTROL",
-  "timeOfDay": 43215.70703125
+  "timeOfDay": 37817.54296875
 }
 ```
 
@@ -86,3 +86,7 @@ Returns current game state information, including session phase, driving/monitor
     "gameState": "Setup"
   }
   ```
+
+- Also observed during a solo AI race with AI participants; the payload above is that live snapshot.
+
+Shared session fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).

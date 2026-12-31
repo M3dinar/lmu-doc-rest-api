@@ -47,6 +47,12 @@ Shared enums, status codes, and units observed across the LMU REST API.
 
 - Shared field definitions, camera/HUD enums, sentinel values, and response conventions: see [fields.md](fields.md).
 
+## Sessions
+
+- **Observed `GetGameState` values (LMU 1.5.0.2):** `MultiStintState: DRIVING`, `PitState: NONE`, `gamePhase: GPHASE_FORMATION`, `exitGarageState: None`, and `teamVehicleState: IN CONTROL`. These are observations, not exhaustive enums.
+- **Observed session values:** `GetSessionsInfoForEvent` returned `name: RACE`; `amount` returned `PRACTICE: 0`, `QUALIFY: 0`, `RACE: 1`, and `WARMUP: 0`; `restartStintAvailable` returned `false`.
+- **Response content types:** the tested session GET endpoints generally returned `text/plain`; `getTracksAll` and `getTracksInSeries` returned `application/json; charset=utf-8`.
+
 ## Options
 
 ### Option Value Types
