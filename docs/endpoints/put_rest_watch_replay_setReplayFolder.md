@@ -1,38 +1,35 @@
 # `PUT /rest/watch/replay/setReplayFolder`
 
-Brief description of what this endpoint does.
+Sets the replay folder.
 
 ---
 
 ## `PUT /rest/watch/replay/setReplayFolder`
 
-Short description of what this endpoint returns or does.
+Sets the folder used for replays.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** `TBD`
+- **Source:** *(not yet documented — endpoint not successfully tested)*
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | No parameters |
-
+| :--- | :--- | :--- | :--- | --- |
+| `body` | body | `unknown` | Yes | Body format **not determined**. |
 
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+*Not observed.*
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | — | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- **WARNING — crash observed on LMU 1.5.0.2:** a `PUT` with a JSON string body containing the current replay folder path caused the REST server to stop responding (request hung until timeout, then the API became unreachable and the game crashed). Do **not** test this endpoint with unverified body formats.
+- `GET /rest/watch/replay/getReplayFolder` returns `{"custom": "...", "default": "..."}`; on the observed system both paths were identical (`D:\SteamLibrary\steamapps\common\Le Mans Ultimate\UserData\Replays\`).
+- This endpoint remains undocumented pending a safe, verified test.
