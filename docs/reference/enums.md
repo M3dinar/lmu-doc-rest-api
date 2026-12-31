@@ -51,7 +51,7 @@ Shared enums, status codes, and units observed across the LMU REST API.
 
 ### Option Value Types
 
-- `LONG`, `FLOAT`, and `STRING` were observed as `valueType` values in `GET /rest/options/settings` (LMU 1.5.x; exact patch not exposed).
+- `LONG`, `FLOAT`, and `STRING` were observed as `valueType` values in `GET /rest/options/settings` (LMU 1.5.0.2).
 - Some top-level option entries are `null` rather than option objects.
 
 ### Options Status and Response Conventions

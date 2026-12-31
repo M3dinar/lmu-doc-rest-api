@@ -92,7 +92,7 @@ Examples in this documentation must use anonymized data — driver/player names 
 
 ## Options Fields
 
-Shared structures observed in the `/rest/options` GET responses (LMU 1.5.x; exact patch not exposed by the API).
+Shared structures observed in the `/rest/options` GET responses (LMU 1.5.0.2).
 
 | Field / structure | Type | Description | Observed values / notes |
 | :--- | :--- | :--- | :--- |

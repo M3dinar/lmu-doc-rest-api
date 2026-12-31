@@ -8,7 +8,7 @@ Returns the command line used to launch the game.
 
 Returns the command line used to launch the game.
 
-- **Verified on LMU version:** `1.5.x (exact patch not exposed)`
+- **Verified on LMU version:** `1.5.0.2`
 - **Game state required:** Menu / Setup (tested state; `GetGameState` reported `Setup`)
 - **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
