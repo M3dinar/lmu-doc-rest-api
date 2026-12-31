@@ -85,7 +85,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/garage/getPlayerGarageData` | Returns the player's current garage setup data. | [doc](garage/get_rest_garage_getPlayerGarageData.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/getVehicleCondition` | Returns fuel and vehicle-condition data. | [doc](garage/get_rest_garage_getVehicleCondition.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/isRefreshInProgress` | Returns whether a garage setup refresh is in progress. | [doc](garage/get_rest_garage_isRefreshInProgress.md) | 1.5.0.2 | Verified |
-| GET | `/rest/garage/setup` | — | [doc](garage/get_rest_garage_setup.md) | — | To document |
+| GET | `/rest/garage/setup` | Returns the available garage setup entries. | [doc](garage/get_rest_garage_setup.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/setup/notes/(.*)` | — | [doc](garage/get_rest_garage_setup_notes_%28.%2A%29.md) | — | To document |
 | GET | `/rest/garage/showOnlyRelevantSetups` | — | [doc](garage/get_rest_garage_showOnlyRelevantSetups.md) | — | To document |
 | GET | `/rest/garage/summary` | — | [doc](garage/get_rest_garage_summary.md) | — | To document |
