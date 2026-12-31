@@ -82,7 +82,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/garage/UIScreen/SessionSetup` | Returns session setup data including class selection, grid state, selected car, and track metadata. | [doc](garage/get_rest_garage_UIScreen_SessionSetup.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/UIScreen/TireManagement` | Returns tire inventory, expected usage, compound conditions, wearables, and related race data. | [doc](garage/get_rest_garage_UIScreen_TireManagement.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/brakeinfo` | Returns brake information as an array of numeric values. | [doc](garage/get_rest_garage_brakeinfo.md) | 1.5.0.2 | Verified |
-| GET | `/rest/garage/getPlayerGarageData` | Returns the player's current garage setup data. | [doc](garage/get_rest_garage_getPlayerGarageData.md) | — | To document |
+| GET | `/rest/garage/getPlayerGarageData` | Returns the player's current garage setup data. | [doc](garage/get_rest_garage_getPlayerGarageData.md) | 1.5.0.2 | Verified |
 | GET | `/rest/garage/getVehicleCondition` | — | [doc](garage/get_rest_garage_getVehicleCondition.md) | — | To document |
 | GET | `/rest/garage/isRefreshInProgress` | — | [doc](garage/get_rest_garage_isRefreshInProgress.md) | — | To document |
 | GET | `/rest/garage/setup` | — | [doc](garage/get_rest_garage_setup.md) | — | To document |
