@@ -110,7 +110,7 @@ Index of all endpoint documentation files, grouped by category.
 
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| GET | `/rest/options/UIScreen/Controls` | — | [doc](options/get_rest_options_UIScreen_Controls.md) | — | To document |
+| GET | `/rest/options/UIScreen/Controls` | Returns the game control configuration for DirectInput, gamepad, keyboard, and global controls. | [doc](options/get_rest_options_UIScreen_Controls.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/assign/changestatus` | — | [doc](options/get_rest_options_assign_changestatus.md) | — | To document |
 | GET | `/rest/options/commandline` | — | [doc](options/get_rest_options_commandline.md) | — | To document |
 | GET | `/rest/options/display` | — | [doc](options/get_rest_options_display.md) | — | To document |
