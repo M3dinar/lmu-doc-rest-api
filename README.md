@@ -15,7 +15,13 @@ The official Swagger specification provided by the game lists available endpoint
 - [Shared Fields & Conventions](docs/reference/fields.md) — Common field definitions, camera/HUD enums, sentinel values, and response conventions.
 - [Sources & Acknowledgments](docs/sources.md) — Community projects and contributors whose work helped document this API.
 - [Accessing the API](docs/access.md) — How to reach the REST API and change its host/port.
-- `docs/endpoints/` — Endpoint documentation grouped by domain.
+- [Endpoint Index](docs/endpoints/README.md) — All endpoints grouped by category, with description, doc link, LMU version, and verification status.
+- `docs/endpoints/<category>/` — Endpoint documentation files, one per endpoint.
+- `scripts/generate_endpoints_index.py` — Regenerates the endpoint index after adding or editing endpoint docs:
+
+  ```bash
+  python3 scripts/generate_endpoints_index.py
+  ```
 - `swagger/` — Raw Swagger/OpenAPI specification files from the game.
 
 ## Contributing
