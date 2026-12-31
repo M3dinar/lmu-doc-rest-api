@@ -88,3 +88,5 @@ Returns current game state information, including session phase, driving/monitor
   ```
 
 - Also observed during a solo AI race with AI participants; the payload above is that live snapshot.
+
+Shared session fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).

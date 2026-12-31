@@ -107,4 +107,3 @@ Shared structures observed in the `/rest/sessions` GET responses (LMU 1.5.0.2).
 | Track entry | `object` | Track/layout metadata returned by track GET endpoints | Includes scene, event, venue, default session, and weather fields; identifiers/assets redacted |
 | Opponent entry | `object` | Opponent metadata | `id` is an integer and `name` is a string; both anonymized in examples |
 | `isRestartStintActionAvailable` | `boolean` | Restart-action availability | `false` observed |
-
