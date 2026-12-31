@@ -24,12 +24,12 @@ Shared enums, status codes, and units observed across the LMU REST API.
 
 *(Observed in [lmu-steward](https://github.com/misirlu13/lmu-steward) `constants.ts`)*
 
-- **UI toggles:**
-  - `speedo` (`TOGGLE_SPEEDOMETER`)
-  - `trackMap` (`TOGGLE_TRACK_MAP`)
-  - `hud` (`TOGGLE_HUD`)
-  - `replayUI` (`TOGGLE_REPLAY_UI`)
-  - `all` (`TOGGLE_ALL`)
+- **UI toggles (`POST /rest/hud/toggle/{component}`):**
+  - `speedo` (`TOGGLE_SPEEDOMETER`) — accepted, verified on LMU 1.5.0.2
+  - `trackMap` (`TOGGLE_TRACK_MAP`) — accepted, verified on LMU 1.5.0.2
+  - `hud` (`TOGGLE_HUD`) — rejected by the game with `400 Invalid request` (observed on LMU 1.5.0.2)
+  - `replayUI` (`TOGGLE_REPLAY_UI`) — rejected by the game with `400 Invalid request` (observed on LMU 1.5.0.2)
+  - `all` (`TOGGLE_ALL`) — rejected by the game with `400 Invalid request` on `/rest/hud/toggle/all` (observed on LMU 1.5.0.2); the global toggle goes through `POST /rest/sessions/setHudOnWatchScreen` + `POST /rest/watch/replay/setReplayUIVisible` instead
 - **Time:**
   - `replayTime` (`SET_TIME`)
 - **Focus car:**
