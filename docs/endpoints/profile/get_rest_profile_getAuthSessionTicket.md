@@ -1,16 +1,16 @@
 # `GET /rest/profile/getAuthSessionTicket`
 
-Brief description of what this endpoint does.
+Returns an authentication session ticket for the active profile.
 
 ---
 
 ## `GET /rest/profile/getAuthSessionTicket`
 
-Short description of what this endpoint returns or does.
+Returns an authentication session ticket for the active profile.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Menu / Setup (tested state; `GetGameState` reported `Setup`)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
 ### Parameters
 
@@ -18,21 +18,25 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+Observed response (`Content-Type: text/plain`):
+
+```json
+{
+  "authSessionTicket": "<redacted>"
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `authSessionTicket` | `string` | Authentication session ticket | Sensitive value; redacted in the example |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- The observed ticket was a non-empty string; its value was redacted and must not be committed or logged.
+- The response is a JSON object served as `Content-Type: text/plain`.
+
+Shared profile fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).
