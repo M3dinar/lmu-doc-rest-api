@@ -39,5 +39,5 @@ Observed on LMU 1.5.0.2. Note: the response is served with **`Content-Type: text
 ### Notes & Edge Cases
 
 - The field names match the components accepted by `POST /rest/hud/toggle/{component}`: `speedo` and `trackMap` are both listed here and accepted by the toggle endpoint, while `hud`, `replayUI`, and `all` are rejected by the toggle endpoint and do not appear in this payload.
-- The observed values (`speedo:true`, `trackMap:true`) matched the visual state at the time of observation, after those components had been toggled back on — this endpoint can be used to read toggle states programmatically instead of relying on visual confirmation. The correlation between toggle calls and this payload has not been explicitly verified field by field.
+- **Correlation with the toggle endpoint verified on LMU 1.5.0.2:** after `POST /rest/hud/toggle/speedo`, this payload showed `speedo:false`; after a second toggle call, it showed `speedo:true` — other fields unchanged. This endpoint can be used to read toggle states programmatically instead of relying on visual confirmation.
 - `chat`, `mfd`, and `timing` have not been exercised with the toggle endpoint.
