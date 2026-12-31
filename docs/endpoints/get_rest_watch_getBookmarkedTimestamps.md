@@ -1,16 +1,16 @@
 # `GET /rest/watch/getBookmarkedTimestamps`
 
-Brief description of what this endpoint does.
+Returns the bookmarked timestamps of the current replay.
 
 ---
 
 ## `GET /rest/watch/getBookmarkedTimestamps`
 
-Short description of what this endpoint returns or does.
+Returns the list of timestamps the user has bookmarked in the replay.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Replay
+- **Source:** Direct observation (LMU 1.5.0.2), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,20 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+```json
+[]
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+
+Observed on LMU 1.5.0.2: empty array on a replay without bookmarks. The element type of non-empty arrays has not been observed yet.
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| *(root)* | `array` | Bookmarked timestamps | empty array `[]` observed; element schema unknown |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Returned `200 OK` with an empty array on a replay that has no bookmarks — an empty result is not an error.

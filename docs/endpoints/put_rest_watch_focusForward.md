@@ -1,38 +1,35 @@
 # `PUT /rest/watch/focusForward`
 
-Brief description of what this endpoint does.
+Moves the camera focus to the next car.
 
 ---
 
 ## `PUT /rest/watch/focusForward`
 
-Short description of what this endpoint returns or does.
+Advances the camera focus to another car. No path parameters.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** In Session / Replay
+- **Source:** Direct observation (LMU 1.5.0.2), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | No parameters |
-
+| `body` | body | `object` | Yes | An explicit JSON body is required in practice: send `{}` with `Content-Type: application/json`. |
 
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+Empty response body (`Content-Length: 0`).
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | — | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- **Verified on LMU 1.5.0.2:** each call returned `200 OK` and changed the focused slot, read back via `GET /rest/watch/focus`. Observed forward sequence: `10 → 1 → 40 → 22 → 15`.
+- The navigation order is **not** slot ID order, nor the standings position order. It could not be determined from the standings fields (all cars were in formation state with identical values), and the game's automatic camera cycling (`TracksideCycle`) may influence the focused car between calls.
+- Use `PUT /rest/watch/focus/{slotid}` for deterministic focus control.

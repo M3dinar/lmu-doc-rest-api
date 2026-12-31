@@ -8,9 +8,9 @@ Returns the list of replay files in the game's replay folder.
 
 Returns an array of available replay file entries with metadata.
 
-- **Verified on LMU version:** `TBD`
+- **Verified on LMU version:** `1.5.0.2`
 - **Game state required:** Any
-- **Source:** [NeoPedal](https://github.com/Keenny38/NeoPedal) (`neopedal/process/game_info.py`, `neopedal/ui/quick/replay_files.py`), see [Sources & Acknowledgments](../sources.md)
+- **Source:** Live LMU REST API & [NeoPedal](https://github.com/Keenny38/NeoPedal) (`neopedal/process/game_info.py`, `neopedal/ui/quick/replay_files.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -20,17 +20,22 @@ Returns an array of available replay file entries with metadata.
 
 ### Response (`200 OK`)
 
-*(Full payload not yet captured; fields below are those observed in NeoPedal.)*
-
 ```json
 [
   {
     "id": 0,
-    "replayName": "Example Replay",
-    "size": 123456,
-    "timestamp": 0,
-    "replayDirectory": "UserData/Replays",
-    "metadata": {}
+    "metadata": {
+      "eventId": "27da3407-3937-4c45-8c73-3612405ffb77",
+      "eventTitle": "ELMS Super 60",
+      "eventType": "daily",
+      "sceneDesc": "IMOLAELMS",
+      "seriesId": "0ed93027-0fa9-4353-8db1-e9eb8923f362",
+      "session": "PRACTICE"
+    },
+    "replayDirectory": "<LMU_INSTALL_DIR>\\UserData\\Replays\\",
+    "replayName": "Autodromo Enzo e Dino Ferrari P1 30",
+    "size": 10902483,
+    "timestamp": 1798645921
   }
 ]
 ```
@@ -39,12 +44,18 @@ Returns an array of available replay file entries with metadata.
 
 | Field | Type | Description | Possible Values / Units |
 | :--- | :--- | :--- | :--- |
-| `[].id` | `integer` / `string` | Replay identifier (used with `POST /rest/watch/play/{id}`) | — |
-| `[].replayName` | `string` | Replay file name | `string` |
+| `[].id` | `integer` | Replay identifier (used with `POST /rest/watch/play/{id}`) | `0`, `1`, ... |
+| `[].replayName` | `string` | Replay file name (without extension) | `string` |
 | `[].size` | `integer` | File size | Bytes (`int`) |
-| `[].timestamp` | `integer` | Replay timestamp | `int` |
-| `[].replayDirectory` | `string` | Directory containing the replay | `string` |
-| `[].metadata` | `object` | Replay metadata | `object` |
+| `[].timestamp` | `integer` | Replay creation/modification timestamp | Unix timestamp (seconds) |
+| `[].replayDirectory` | `string` | Directory containing the replay | Windows filesystem path |
+| `[].metadata` | `object` | Replay session metadata | `object` |
+| `[].metadata.eventId` | `string` | Event UUID | UUID `string` |
+| `[].metadata.eventTitle` | `string` | Human-readable event title | `string` |
+| `[].metadata.eventType` | `string` | Event type | e.g. `"daily"` |
+| `[].metadata.sceneDesc` | `string` | Track/scene identifier | e.g. `"IMOLAELMS"` |
+| `[].metadata.seriesId` | `string` | Series UUID | UUID `string` |
+| `[].metadata.session` | `string` | Session type | e.g. `"PRACTICE"` |
 
 ### Notes & Edge Cases
 

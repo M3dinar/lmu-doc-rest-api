@@ -1,38 +1,36 @@
 # `POST /navigation/action/{action}`
 
-Brief description of what this endpoint does.
+Triggers a navigation action in the game.
 
 ---
 
 ## `POST /navigation/action/{action}`
 
-Short description of what this endpoint returns or does.
+Performs a navigation action.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Verified on LMU version:** `1.5.0.2` (`NAV_TO_MAIN_MENU`)
+- **Game state required:** Any
+- **Source:** Direct observation (LMU 1.5.0.2) and [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/main/api/replay.ts`, `postCloseReplay`; `src/main/api/lmu-api.live.test.ts`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| action | path | string | No |  |
-
+| `action` | `path` | `string` | Yes | Navigation action name. Known values from lmu-steward: `NAV_TO_MAIN_MENU`, `NAV_EXIT`. |
+| `body` | body | `object` | Yes | An explicit JSON body is required in practice: send `{}` with `Content-Type: application/json`. Requests sent **without a body** were refused with `400 Bad Request` (empty response body) or left the request hanging, on LMU 1.5.0.2. |
 
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+Empty response body (`Content-Length: 0`).
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | — | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- **`NAV_TO_MAIN_MENU`** (verified on LMU 1.5.0.2): returns `200 OK` with an empty body when sent with `{}`. The game leaves the current replay/session and returns to the main menu. Afterwards, `GET /rest/replay/isActive` answers `400` with `Cannot check replay status when not in a session`. lmu-steward notes that this action **abandons the running session**.
+- **`NAV_EXIT`**: **quits the game** (per lmu-steward's live API test classifications) — not tested, use with caution.
+- **Empty body warning:** a `POST` without a body can make the REST server stop responding (observed once as a hang, and associated with a game crash on a previous session). Always send an explicit body such as `{}`.
