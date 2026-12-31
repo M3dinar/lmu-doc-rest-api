@@ -205,9 +205,9 @@ Index of all endpoint documentation files, grouped by category.
 
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| GET | `/navigation/GetLoadingScreen` | — | [doc](navigation/get_navigation_GetLoadingScreen.md) | — | To document |
-| GET | `/navigation/getReferrer` | — | [doc](navigation/get_navigation_getReferrer.md) | — | To document |
-| GET | `/navigation/state` | — | [doc](navigation/get_navigation_state.md) | — | To document |
+| GET | `/navigation/GetLoadingScreen` | Returns selected vehicle and track metadata for the loading screen. | [doc](navigation/get_navigation_GetLoadingScreen.md) | 1.5.0.2 | Verified |
+| GET | `/navigation/getReferrer` | Returns the current navigation referrer value. | [doc](navigation/get_navigation_getReferrer.md) | 1.5.0.2 | Verified |
+| GET | `/navigation/state` | Returns navigation, loading, and game-state metadata. | [doc](navigation/get_navigation_state.md) | 1.5.0.2 | Verified |
 | POST | `/navigation/action/{action}` | Triggers a navigation action in the game. | [doc](navigation/post_navigation_action_action.md) | 1.5.0.2 | Verified |
 | POST | `/navigation/openLiveryEditor` | — | [doc](navigation/post_navigation_openLiveryEditor.md) | — | To document |
 | POST | `/navigation/sendToLog` | — | [doc](navigation/post_navigation_sendToLog.md) | — | To document |

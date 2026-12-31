@@ -89,3 +89,17 @@ Fields shared by `GET /rest/watch/standings`, `GET /rest/watch/standings/history
 ## Anonymization
 
 Examples in this documentation must use anonymized data — driver/player names replaced with placeholders and personal identifiers (e.g. Steam IDs) removed. See [CONTRIBUTING](../../CONTRIBUTING.md).
+
+## Navigation Fields
+
+Shared structures observed in the `/navigation` GET responses (LMU 1.5.0.2).
+
+| Field / structure | Type | Description | Observed values / notes |
+| :--- | :--- | :--- | :--- |
+| `referrer` | `string` | Navigation referrer returned by `getReferrer` | Empty string observed |
+| `selectedCar` / `trackInfo` | `object` | Vehicle and track metadata returned by `GetLoadingScreen` | Identifiers, signatures, and paths redacted in examples |
+| `loadingStatus` | `object` | Loading state returned by `state` | Contains `loading`, `loadingData`, `percentage`, and `track` |
+| `loadingStatus.loadingData` | `string` | JSON-encoded loading data | A string containing `selectedCar` and `trackInfo`, not a nested object |
+| `loadingStatus.percentage` | `number` | Loading percentage value | `-1.0` observed |
+| `state` | `object` | Navigation and game-state metadata | Includes phase, session, state, mode, build, and user fields |
+
