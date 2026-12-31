@@ -31,3 +31,5 @@ Controls replay playback (play, stop, slow, fast-forward/reverse scan, etc.).
 ### Notes & Edge Cases
 
 - See [Enums & Reference Values](../reference/enums.md#replay-commands-replay_commands) for the full list of `VCRCOMMAND_*` values.
+- **Speed ladder** (measured live by lmu-steward on 2026-08-08, `src/renderer/hooks/useReplayPlaybackControls.ts`): `VCRCOMMAND_SLOW` → `0.5x`, `VCRCOMMAND_PLAY` → `1x`, `VCRCOMMAND_FORWARDSCAN` → `2x`; reverse row: `VCRCOMMAND_SLOWBACKWARDS` → `0.5x`, `VCRCOMMAND_PLAYBACKWARDS` → `1x`, `VCRCOMMAND_REVERSESCAN` → `2x`. Commands are **not cumulative** — three `SLOW`s in a row still read `0.5x`.
+- LMU resets playback speed to `1x` whenever the picture returns to the live edge (lmu-steward).

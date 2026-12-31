@@ -1,38 +1,34 @@
 # `POST /navigation/action/{action}`
 
-Brief description of what this endpoint does.
+Triggers a navigation action in the game.
 
 ---
 
 ## `POST /navigation/action/{action}`
 
-Short description of what this endpoint returns or does.
+Performs a navigation action. Empty request body.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** Any
+- **Source:** [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/main/api/replay.ts`, `postCloseReplay`; `src/main/api/lmu-api.live.test.ts`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| action | path | string | No |  |
-
+| `action` | `path` | `string` | Yes | Navigation action name. Known values from lmu-steward: `NAV_TO_MAIN_MENU`, `NAV_EXIT`. |
 
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+No response payload is read by the only known client (lmu-steward): it checks only the status code (`response.ok`).
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | — | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- **`NAV_TO_MAIN_MENU`**: used by lmu-steward (`postCloseReplay`) to leave the replay and return to the main menu. lmu-steward's live API tests note that it **abandons the running session**.
+- **`NAV_EXIT`**: **quits the game** (per lmu-steward's live API test classifications) — to be used with caution.

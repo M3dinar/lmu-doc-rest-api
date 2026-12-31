@@ -1,38 +1,34 @@
 # `POST /rest/sessions/setHudOnWatchScreen`
 
-Brief description of what this endpoint does.
+Sets the HUD visibility on the watch screen.
 
 ---
 
 ## `POST /rest/sessions/setHudOnWatchScreen`
 
-Short description of what this endpoint returns or does.
+Shows or hides the HUD on the game's watch screen.
 
 - **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Game state required:** `TBD` (used while watching a replay)
+- **Source:** [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/main/api/replay.ts`, `postToggleUIElement`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| body | body |  | No |  |
-
+| `body` | body | `boolean` | Yes | `true` shows the HUD, `false` hides it. Sent as a JSON boolean with `Content-Type: application/json` (body `true` / `false`). |
 
 ### Response (`200 OK`)
 
-```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+No response payload is read by the only known client (lmu-steward): it checks only the status code (`response.ok`).
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| — | — | — | — |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- lmu-steward sends this request **together with** `POST /rest/watch/replay/setReplayUIVisible`, using the same boolean value for both (payload `{ all: boolean }`). Both responses must be OK for the toggle to be reported as successful.
+- Individual HUD elements are toggled instead through `POST /rest/hud/toggle/{component}`.
