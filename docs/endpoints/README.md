@@ -118,7 +118,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/options/getAllResolutions` | Returns the display resolutions and refresh-rate values exposed by the game. | [doc](options/get_rest_options_getAllResolutions.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/getAllSoundDevices` | Returns available and selected sound devices. | [doc](options/get_rest_options_getAllSoundDevices.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/getLanguage` | Returns the current game language identifier. | [doc](options/get_rest_options_getLanguage.md) | 1.5.x (exact patch not exposed) | Verified |
-| GET | `/rest/options/liveInputs` | — | [doc](options/get_rest_options_liveInputs.md) | — | To document |
+| GET | `/rest/options/liveInputs` | Returns a live snapshot of raw, processed, and per-device input values. | [doc](options/get_rest_options_liveInputs.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/occlusionCullingSupported` | — | [doc](options/get_rest_options_occlusionCullingSupported.md) | — | To document |
 | GET | `/rest/options/resetVRView` | — | [doc](options/get_rest_options_resetVRView.md) | — | To document |
 | GET | `/rest/options/settings` | — | [doc](options/get_rest_options_settings.md) | — | To document |
