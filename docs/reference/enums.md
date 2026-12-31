@@ -47,6 +47,19 @@ Shared enums, status codes, and units observed across the LMU REST API.
 
 - Shared field definitions, camera/HUD enums, sentinel values, and response conventions: see [fields.md](fields.md).
 
+## Options
+
+### Option Value Types
+
+- `LONG`, `FLOAT`, and `STRING` were observed as `valueType` values in `GET /rest/options/settings` (LMU 1.5.0.2).
+- Some top-level option entries are `null` rather than option objects.
+
+### Options Status and Response Conventions
+
+- `GET /rest/options/assign/changestatus` returned `Status: 0`; its meaning was not established from the response.
+- `GET /rest/options/resetVRView` returned `400 Bad Request` with an empty body while the game was in `Setup`; the Swagger specification lists a `200` response.
+- JSON responses from the tested option GET endpoints used `Content-Type: text/plain`.
+
 ## Profile
 
 - **Observed boolean responses:** `GET /rest/profile/eacActive` returned `true`; `GET /rest/profile/firstRun` and `GET /rest/profile/inDevMode` returned `false` (LMU 1.5.0.2). These endpoints return bare JSON booleans, not objects.

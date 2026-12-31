@@ -1,16 +1,16 @@
 # `GET /rest/options/getAllHapticsDevices`
 
-Brief description of what this endpoint does.
+Returns available and selected haptics devices.
 
 ---
 
 ## `GET /rest/options/getAllHapticsDevices`
 
-Short description of what this endpoint returns or does.
+Returns available and selected haptics devices.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Menu / Setup (tested state; `GetGameState` reported `Setup`)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
 ### Parameters
 
@@ -18,21 +18,40 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+Observed response (`Content-Type: text/plain`):
+
+```json
+{
+  "Available": [
+    {
+      "HardwareDevice": "",
+      "Name": "Disabled",
+      "OutputOnDevice": "",
+      "Renderer": ""
+    }
+  ],
+  "Selected": {
+    "HardwareDevice": "",
+    "Name": "Disabled",
+    "OutputOnDevice": "",
+    "Renderer": ""
+  }
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `Available` | `array` | Available haptics device entries | One entry observed |
+| `Selected` | `object` | Currently selected haptics device entry | Observed as the `Disabled` entry |
+| `HardwareDevice`, `Name`, `OutputOnDevice`, `Renderer` | `string` | Device metadata | Empty strings and `"Disabled"` observed |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Only the `Disabled` entry was present in the observed `Available` array; this is not a complete list of possible devices.
+- The response uses `Content-Type: text/plain` despite containing JSON.
+
+Shared option structures and value types: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).

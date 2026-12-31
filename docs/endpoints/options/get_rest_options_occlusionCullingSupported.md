@@ -1,16 +1,16 @@
 # `GET /rest/options/occlusionCullingSupported`
 
-Brief description of what this endpoint does.
+Returns whether occlusion culling is supported.
 
 ---
 
 ## `GET /rest/options/occlusionCullingSupported`
 
-Short description of what this endpoint returns or does.
+Returns whether occlusion culling is supported.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** Menu / Setup (tested state; `GetGameState` reported `Setup`)
+- **Source:** Direct observation against `http://192.168.1.150:6397`; endpoint listed in the game Swagger specification
 
 ### Parameters
 
@@ -18,21 +18,25 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+Observed response (`Content-Type: text/plain`):
+
+```json
+{
+  "occlusionCullingSupported": true
+}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `occlusionCullingSupported` | `boolean` | Occlusion-culling support flag | Observed `true` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- Only `true` was observed in this test; `false` was not observed.
+- The response uses `Content-Type: text/plain` despite containing JSON.
+
+Shared option structures and value types: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).

@@ -110,18 +110,18 @@ Index of all endpoint documentation files, grouped by category.
 
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| GET | `/rest/options/UIScreen/Controls` | — | [doc](options/get_rest_options_UIScreen_Controls.md) | — | To document |
-| GET | `/rest/options/assign/changestatus` | — | [doc](options/get_rest_options_assign_changestatus.md) | — | To document |
-| GET | `/rest/options/commandline` | — | [doc](options/get_rest_options_commandline.md) | — | To document |
-| GET | `/rest/options/display` | — | [doc](options/get_rest_options_display.md) | — | To document |
-| GET | `/rest/options/getAllHapticsDevices` | — | [doc](options/get_rest_options_getAllHapticsDevices.md) | — | To document |
-| GET | `/rest/options/getAllResolutions` | — | [doc](options/get_rest_options_getAllResolutions.md) | — | To document |
-| GET | `/rest/options/getAllSoundDevices` | — | [doc](options/get_rest_options_getAllSoundDevices.md) | — | To document |
-| GET | `/rest/options/getLanguage` | — | [doc](options/get_rest_options_getLanguage.md) | — | To document |
-| GET | `/rest/options/liveInputs` | — | [doc](options/get_rest_options_liveInputs.md) | — | To document |
-| GET | `/rest/options/occlusionCullingSupported` | — | [doc](options/get_rest_options_occlusionCullingSupported.md) | — | To document |
-| GET | `/rest/options/resetVRView` | — | [doc](options/get_rest_options_resetVRView.md) | — | To document |
-| GET | `/rest/options/settings` | — | [doc](options/get_rest_options_settings.md) | — | To document |
+| GET | `/rest/options/UIScreen/Controls` | Returns the game control configuration for DirectInput, gamepad, keyboard, and global controls. | [doc](options/get_rest_options_UIScreen_Controls.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/assign/changestatus` | Returns the status of the current option-assignment operation. | [doc](options/get_rest_options_assign_changestatus.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/commandline` | Returns the command line used to launch the game. | [doc](options/get_rest_options_commandline.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/display` | Returns display, graphics, and related video option entries. | [doc](options/get_rest_options_display.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/getAllHapticsDevices` | Returns available and selected haptics devices. | [doc](options/get_rest_options_getAllHapticsDevices.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/getAllResolutions` | Returns the display resolutions and refresh-rate values exposed by the game. | [doc](options/get_rest_options_getAllResolutions.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/getAllSoundDevices` | Returns available and selected sound devices. | [doc](options/get_rest_options_getAllSoundDevices.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/getLanguage` | Returns the current game language identifier. | [doc](options/get_rest_options_getLanguage.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/liveInputs` | Returns a live snapshot of raw, processed, and per-device input values. | [doc](options/get_rest_options_liveInputs.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/occlusionCullingSupported` | Returns whether occlusion culling is supported. | [doc](options/get_rest_options_occlusionCullingSupported.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/resetVRView` | Attempts to reset the VR view; the tested request was rejected. | [doc](options/get_rest_options_resetVRView.md) | 1.5.0.2 | Verified |
+| GET | `/rest/options/settings` | Returns the game settings dictionary, including numeric option entries and null entries. | [doc](options/get_rest_options_settings.md) | 1.5.0.2 | Verified |
 | POST | `/rest/options/ApplyVideoOptions` | — | [doc](options/post_rest_options_ApplyVideoOptions.md) | — | To document |
 | POST | `/rest/options/assign/cancel` | — | [doc](options/post_rest_options_assign_cancel.md) | — | To document |
 | POST | `/rest/options/assign/confirm` | — | [doc](options/post_rest_options_assign_confirm.md) | — | To document |
