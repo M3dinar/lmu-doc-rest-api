@@ -32,6 +32,7 @@ Empty response body (`Content-Length: 0`).
 ### Notes & Edge Cases
 
 - **Verified on LMU 1.5.0.2:** `VCRCOMMAND_STOP` pauses playback and `VCRCOMMAND_PLAY` resumes it — both returned `200 OK` with an empty body when sent with `{}`, and the effects were confirmed visually on the game.
+- **Speed commands verified on LMU 1.5.0.2:** `VCRCOMMAND_SLOW` sets the playback readout to slow (`0.5x`) and `VCRCOMMAND_FORWARDSCAN` to `2x`; both returned `200 OK` with an empty body when sent with `{}`, confirmed visually on the game readout. `VCRCOMMAND_PLAY` returns to `1x`.
 - **Empty body warning:** always send an explicit body such as `{}`; body-less requests can be refused (`400`) or make the REST server stop responding.
 - See [Enums & Reference Values](../reference/enums.md#replay-commands-replay_commands) for the full list of `VCRCOMMAND_*` values.
 - **Speed ladder** (measured live by lmu-steward on 2026-08-08, `src/renderer/hooks/useReplayPlaybackControls.ts`): `VCRCOMMAND_SLOW` → `0.5x`, `VCRCOMMAND_PLAY` → `1x`, `VCRCOMMAND_FORWARDSCAN` → `2x`; reverse row: `VCRCOMMAND_SLOWBACKWARDS` → `0.5x`, `VCRCOMMAND_PLAYBACKWARDS` → `1x`, `VCRCOMMAND_REVERSESCAN` → `2x`. Commands are **not cumulative** — three `SLOW`s in a row still read `0.5x`.
