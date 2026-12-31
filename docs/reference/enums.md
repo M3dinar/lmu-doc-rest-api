@@ -46,3 +46,10 @@ Shared enums, status codes, and units observed across the LMU REST API.
   - `VCRCOMMAND_FORWARDSCAN` (`FORWARD_SCAN`)
 
 - Shared field definitions, camera/HUD enums, sentinel values, and response conventions: see [fields.md](fields.md).
+
+## Profile
+
+- **Observed boolean responses:** `GET /rest/profile/eacActive` returned `true`; `GET /rest/profile/firstRun` and `GET /rest/profile/inDevMode` returned `false` (LMU 1.5.0.2). These endpoints return bare JSON booleans, not objects.
+- **Language:** `english` was observed in `GET /rest/profile/profileInfo/getProfileInfo`; this is not an exhaustive language enum.
+- **Response convention:** the tested profile GET endpoints returned JSON with `Content-Type: text/plain`.
+- **Sensitive data:** `authSessionTicket` and profile identifiers must be redacted from documentation examples.

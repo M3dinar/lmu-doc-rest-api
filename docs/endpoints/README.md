@@ -192,7 +192,7 @@ Index of all endpoint documentation files, grouped by category.
 
 | Method | Endpoint | Description | Doc | LMU Version | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| GET | `/rest/profile/` | — | [doc](profile/get_rest_profile.md) | — | To document |
+| GET | `/rest/profile/` | Returns basic information for the active player profile. | [doc](profile/get_rest_profile.md) | 1.5.0.2 | Verified |
 | GET | `/rest/profile/eacActive` | — | [doc](profile/get_rest_profile_eacActive.md) | — | To document |
 | GET | `/rest/profile/firstRun` | — | [doc](profile/get_rest_profile_firstRun.md) | — | To document |
 | GET | `/rest/profile/getAuthSessionTicket` | — | [doc](profile/get_rest_profile_getAuthSessionTicket.md) | — | To document |
