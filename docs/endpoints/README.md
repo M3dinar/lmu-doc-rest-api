@@ -112,7 +112,7 @@ Index of all endpoint documentation files, grouped by category.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | GET | `/rest/options/UIScreen/Controls` | Returns the game control configuration for DirectInput, gamepad, keyboard, and global controls. | [doc](options/get_rest_options_UIScreen_Controls.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/assign/changestatus` | Returns the status of the current option-assignment operation. | [doc](options/get_rest_options_assign_changestatus.md) | 1.5.x (exact patch not exposed) | Verified |
-| GET | `/rest/options/commandline` | — | [doc](options/get_rest_options_commandline.md) | — | To document |
+| GET | `/rest/options/commandline` | Returns the command line used to launch the game. | [doc](options/get_rest_options_commandline.md) | 1.5.x (exact patch not exposed) | Verified |
 | GET | `/rest/options/display` | — | [doc](options/get_rest_options_display.md) | — | To document |
 | GET | `/rest/options/getAllHapticsDevices` | — | [doc](options/get_rest_options_getAllHapticsDevices.md) | — | To document |
 | GET | `/rest/options/getAllResolutions` | — | [doc](options/get_rest_options_getAllResolutions.md) | — | To document |
