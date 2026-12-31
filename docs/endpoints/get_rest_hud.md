@@ -1,16 +1,16 @@
 # `GET /rest/hud`
 
-Brief description of what this endpoint does.
+Returns the visibility state of the HUD components.
 
 ---
 
 ## `GET /rest/hud`
 
-Short description of what this endpoint returns or does.
+Returns a JSON object with one boolean per HUD component, indicating whether it is currently visible.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** `TBD` (observed while watching a replay)
+- **Source:** Direct observation (LMU 1.5.0.2), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
@@ -18,21 +18,26 @@ Short description of what this endpoint returns or does.
 | :--- | :--- | :--- | :--- | :--- |
 | — | — | — | — | No parameters |
 
-
 ### Response (`200 OK`)
 
+```json
+{"chat":false,"mfd":true,"speedo":true,"timing":true,"trackMap":true}
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
+
+Observed on LMU 1.5.0.2. Note: the response is served with **`Content-Type: text/plain`**, not `application/json`, although the body is JSON.
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `chat` | `boolean` | Chat visibility | observed `false` |
+| `mfd` | `boolean` | Multi-function display visibility | observed `true` |
+| `speedo` | `boolean` | Speedometer visibility | observed `true` |
+| `timing` | `boolean` | Timing/standings visibility | observed `true` |
+| `trackMap` | `boolean` | Track map visibility | observed `true` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- The field names match the components accepted by `POST /rest/hud/toggle/{component}`: `speedo` and `trackMap` are both listed here and accepted by the toggle endpoint, while `hud`, `replayUI`, and `all` are rejected by the toggle endpoint and do not appear in this payload.
+- The observed values (`speedo:true`, `trackMap:true`) matched the visual state at the time of observation, after those components had been toggled back on — this endpoint can be used to read toggle states programmatically instead of relying on visual confirmation. The correlation between toggle calls and this payload has not been explicitly verified field by field.
+- `chat`, `mfd`, and `timing` have not been exercised with the toggle endpoint.
