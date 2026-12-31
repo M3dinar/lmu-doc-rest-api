@@ -21,7 +21,7 @@ Index of all endpoint documentation files, grouped by category.
 | GET | `/rest/sessions/getTracksInSeries` | Returns the tracks and layouts in the current series. | [doc](sessions/get_rest_sessions_getTracksInSeries.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/opponents` | Returns opponent identifiers and driver names. | [doc](sessions/get_rest_sessions_opponents.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/opponents/all` | Returns opponent identifiers and driver names. | [doc](sessions/get_rest_sessions_opponents_all.md) | 1.5.0.2 | Verified |
-| GET | `/rest/sessions/restartStintAvailable` | — | [doc](sessions/get_rest_sessions_restartStintAvailable.md) | — | To document |
+| GET | `/rest/sessions/restartStintAvailable` | Returns whether a stint restart action is available. | [doc](sessions/get_rest_sessions_restartStintAvailable.md) | 1.5.0.2 | Verified |
 | GET | `/rest/sessions/weather` | Returns weather forecast data for Practice, Qualify, and Race sessions. | [doc](sessions/get_rest_sessions_weather.md) | — | To document |
 | POST | `/rest/sessions/Championship/getCurrentChampTemplate` | — | [doc](sessions/post_rest_sessions_Championship_getCurrentChampTemplate.md) | — | To document |
 | POST | `/rest/sessions/Championship/getGrid` | — | [doc](sessions/post_rest_sessions_Championship_getGrid.md) | — | To document |
