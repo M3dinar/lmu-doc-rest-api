@@ -9,7 +9,7 @@ Returns whether the game is currently in replay mode.
 Returns a boolean indicating if replay playback is active.
 
 - **Verified on LMU version:** `1.5.0.2`
-- **Game state required:** Any
+- **Game state required:** Replay
 - **Source:** Live LMU REST API & [NeoPedal](https://github.com/Keenny38/NeoPedal) (`tests/test_replay_map_motion.py`, `tests/test_perf_director.py`), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
@@ -41,3 +41,4 @@ Cannot check replay status when not in a session
 ### Notes & Edge Cases
 
 - Returns `false` during live sessions.
+- Returns `true` during replay sessions.
