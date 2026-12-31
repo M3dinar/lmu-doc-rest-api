@@ -18,7 +18,7 @@ http://localhost:6397/rest
 
 If you modify the configuration (for example, change the bind address to
 `0.0.0.0` or a custom IP), the base URL will update accordingly.  See
-the [Accessing the API](docs/access.md) page for details on how to change
+the [Accessing the API](access.md) page for details on how to change
 these values.
 
 ## Exploring Endpoints
