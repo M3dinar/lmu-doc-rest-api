@@ -24,6 +24,14 @@ Returns a boolean indicating if replay playback is active.
 false
 ```
 
+### Error Responses
+
+When the game is not in an active session (i.e., it is on the main menu), the API responds with **400 Bad Request** and a string body explaining the issue:
+
+```text
+Cannot check replay status when not in a session
+```
+
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
