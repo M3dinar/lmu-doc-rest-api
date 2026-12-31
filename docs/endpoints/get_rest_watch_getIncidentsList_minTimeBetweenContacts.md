@@ -1,38 +1,44 @@
 # `GET /rest/watch/getIncidentsList/{minTimeBetweenContacts}`
 
-Brief description of what this endpoint does.
+Returns the list of contact incidents detected in the session or replay.
 
 ---
 
 ## `GET /rest/watch/getIncidentsList/{minTimeBetweenContacts}`
 
-Short description of what this endpoint returns or does.
+Returns contact incidents with the event time, the player, and the element they contacted.
 
-- **Verified on LMU version:** `TBD`
-- **Game state required:** *(e.g. Any, In Session, Garage)*
-- **Source:** *(e.g. Swagger, or link to a community project listed in [Sources & Acknowledgments](../sources.md))*
+- **Verified on LMU version:** `1.5.0.2`
+- **Game state required:** In Session / Replay
+- **Source:** Direct observation (LMU 1.5.0.2), see [Sources & Acknowledgments](../sources.md)
 
 ### Parameters
 
 | Name | Location | Type | Required | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| minTimeBetweenContacts | path | number | No |  |
-
+| `minTimeBetweenContacts` | `path` | `number` | Yes | Minimum time between contacts. Observed used as `5` (e.g. `/rest/watch/getIncidentsList/5`); exact filtering semantics not determined. |
 
 ### Response (`200 OK`)
 
+Array of incident entries. Observed on LMU 1.5.0.2: **137 entries** with the path value `5`. Example:
+
+```json
+[
+  { "contactWith": "Elijah Melnik", "et": 86.11, "player": "Michael Zoller" },
+  { "contactWith": "Harry Hanox", "et": 92.75, "player": "Jakub Adewzen" },
+  { "contactWith": "Immovable", "et": 164.75, "player": "Enzo Senatore" }
+]
 ```
-            {
-              "exampleField": "exampleValue"
-            }
-            ```
 
 ### Fields & Exploitable Values
 
 | Field | Type | Description | Possible Values / Units |
-            | :--- | :--- | :--- | :--- |
-            | `exampleField` | `string` | Description of the field | e.g. `"VALUE_A"`, `"VALUE_B"` |
+| :--- | :--- | :--- | :--- |
+| `[].player` | `string` | Driver name of the player involved in the contact | driver names from `GET /rest/watch/standings` |
+| `[].contactWith` | `string` | Driver name of the other party, or a special value | driver names, or `"Immovable"` (observed — contact with a fixed object) |
+| `[].et` | `number` | Event time of the contact | seconds (`float`), e.g. `86.11` |
 
 ### Notes & Edge Cases
 
-- Document any quirks, nullability conditions, or version-specific differences here.
+- `"Immovable"` appears as a `contactWith` value (observed) — presumably a contact with a fixed object rather than another car; exact semantics not determined.
+- Entries are ordered by increasing `et` in the observed payload.
