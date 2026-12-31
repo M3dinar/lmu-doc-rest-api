@@ -42,7 +42,7 @@ Observed response excerpt (`Content-Type: text/plain`; sanitized):
     "name": "DRIVER:",
     "settings": [
       {
-        "text": "M Baru"
+        "text": "Driver Name"
       }
     ]
   }
@@ -62,5 +62,6 @@ Observed response excerpt (`Content-Type: text/plain`; sanitized):
 - Polled only when the player is in an active session (`active_only=True` in TinyPedal).
 
 - Direct observation during the stationary-race test returned 18 pit-menu entries; the example contains the first three.
+- Driver names appearing in pit-menu setting text were replaced with `Driver Name` for anonymization.
 
 Shared garage fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).
