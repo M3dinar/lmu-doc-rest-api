@@ -32,4 +32,6 @@ Queries or triggers playback for a given replay `id` (from `GET /rest/watch/repl
 
 ### Notes & Edge Cases
 
-- Calling `GET /rest/watch/play/0` returns `Content-Type: application/json` with a bare integer (`7`). The exact meaning of the integer value has not been determined yet.
+- Calling `GET /rest/watch/play/0` returns `Content-Type: application/json` with a bare integer (`7`). In a direct replay-load test, this response was followed by an asynchronous loading sequence; it did not mean that loading had finished.
+- The exact meaning of the integer value has not been determined yet. Clients should poll the navigation, replay-active, and session-information endpoints with retries and a timeout rather than treating HTTP `200` as proof of readiness.
+- See [Edge cases](../../reference/edge-cases.md) for the observed sequence.

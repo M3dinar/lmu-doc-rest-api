@@ -75,8 +75,8 @@ Shared enums, status codes, and units observed across the LMU REST API.
 
 ## Navigation
 
-- **Observed `state` values (LMU 1.5.0.2):** `gamePhase: BEFORE`, `gameSession: PRACTICE1`, `gameState: GSTATE_SETUP`, `internalStateCode: OP_RAN_REALTIME_PASS`, `navigationState: NAV_MAIN_MENU`, `settingMode: SETTING_GRANDPRIX`, `steamBetaBranchName: default`, and `userState: DEFAULT`. These are observations, not exhaustive enums.
-- **Loading state:** `loading: false` and `percentage: -1.0` were observed in `GET /navigation/state`.
+- **Observed `state` values (LMU 1.5.0.2):** `gamePhase: BEFORE`, `gameSession: PRACTICE1`, `gameState: GSTATE_SETUP`, `GSTATE_INIT`, `GSTATE_DYN`, `internalStateCode: OP_RAN_REALTIME_PASS`, `navigationState: NAV_MAIN_MENU`, `NAV_EVENT`, `settingMode: SETTING_GRANDPRIX`, `SETTING_REPLAY_PLAYBACK`, `steamBetaBranchName: default`, and `userState: DEFAULT`. These are observations, not exhaustive enums.
+- **Loading state:** `loading: false` and `percentage: -1.0` were observed at the menu and in the ready replay state. During one observed replay load, `loading: true` was returned with percentage values increasing from approximately `0.17` to `1.0`; `loading: false` could still precede replay readiness.
 - **Response convention:** the tested navigation GET endpoints returned JSON with `Content-Type: text/plain`.
 
 ## Garage

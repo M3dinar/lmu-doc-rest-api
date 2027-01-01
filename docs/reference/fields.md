@@ -149,8 +149,9 @@ Shared structures observed in the `/navigation` GET responses (LMU 1.5.0.2).
 | `referrer` | `string` | Navigation referrer returned by `getReferrer` | Empty string observed |
 | `selectedCar` / `trackInfo` | `object` | Vehicle and track metadata returned by `GetLoadingScreen` | Identifiers, signatures, and paths redacted in examples |
 | `loadingStatus` | `object` | Loading state returned by `state` | Contains `loading`, `loadingData`, `percentage`, and `track` |
+| `loadingStatus.loading` | `boolean` | Whether LMU reports a loading operation | `true` during the observed replay load; `false` at the menu and in the ready state |
 | `loadingStatus.loadingData` | `string` | JSON-encoded loading data | A string containing `selectedCar` and `trackInfo`, not a nested object |
-| `loadingStatus.percentage` | `number` | Loading percentage value | `-1.0` observed |
+| `loadingStatus.percentage` | `number` | Loading progress or sentinel value | `-1.0` when not loading; values from approximately `0.17` to `1.0` observed during one replay load |
 | `state` | `object` | Navigation and game-state metadata | Includes phase, session, state, mode, build, and user fields |
 
 ## Garage Fields

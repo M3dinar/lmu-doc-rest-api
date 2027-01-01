@@ -9,7 +9,7 @@ Returns information about the session the game is currently showing (live sessio
 Returns a JSON object describing the current session: track, session type, times, weather, players, flags.
 
 - **Verified on LMU version:** `1.5.0.2`
-- **Game state required:** Any (live session or replay)
+- **Game state required:** Main menu, replay loading, live session, and active replay (tested states)
 - **Source:** Direct observation (LMU 1.5.0.2) and [lmu-steward](https://github.com/misirlu13/lmu-steward) (`src/main/api/session.ts`, `src/main/api/replay.ts`), see [Sources & Acknowledgments](../../sources.md)
 
 ### Parameters
@@ -91,5 +91,9 @@ Observed payload (published by lmu-steward in `src/main/api/session.ts`):
 - The example payload is anonymized: the player name is replaced with a placeholder.
 - lmu-steward uses `trackName` and `session` to verify that the replay the game is showing matches the expected one; track names can differ between the API and replay metadata (measured 2026-08-10: `"Daytona International Speedway Road Course"` vs `DAYTONARC`).
 - While a replay is being watched, `currentEventTime` and standings keep reporting the **live** session, not the replayed moment (measured by lmu-steward on 2026-08-08).
+- At the main menu, the endpoint returned `200 OK` with a zero-byte body; clients must not attempt to parse that body as session JSON.
+- During one observed replay-loading transition, requests timed out or returned an empty body. Treat these responses as transient and retry with a delay.
+- In the ready replay observation, `trackName` and `session` were populated and `inRealtime` was `false`.
+- See [Edge cases](../../reference/edge-cases.md) for the complete loading sequence.
 
 - Shared field definitions, enum values, units, sentinels, and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).
