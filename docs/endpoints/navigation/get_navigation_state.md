@@ -72,4 +72,6 @@ Observed response (`Content-Type: text/plain`):
 - Observed state values include `BEFORE`, `PRACTICE1`, `GSTATE_SETUP`, `NAV_MAIN_MENU`, and `DEFAULT`; they are not exhaustive enums.
 - The response is a JSON object served as `Content-Type: text/plain`.
 
+- Loading-related behavior and client guidance: see [Edge cases](../../reference/edge-cases.md).
+
 Shared navigation fields and response conventions: see [fields.md](../../reference/fields.md) and [enums.md](../../reference/enums.md).
