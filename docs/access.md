@@ -15,11 +15,20 @@ When the game starts with its stock configuration the following values are used:
 | **WebUI bind**   | `127.0.0.1`   | Bind address – only reachable from the same machine.
 | **WebUI port**   | `6397`        | TCP port used by the WebUI.
 
-With these defaults the REST API is available at:
+With these defaults the WebUI is available at:
 
 ```
-http://localhost:6397/rest
+http://localhost:6397
 ```
+
+Append the endpoint path exactly as declared in the Swagger specification.
+For example, `GET /navigation/state` is available at:
+
+```
+http://localhost:6397/navigation/state
+```
+
+Do not prepend `/rest` to endpoint paths; some paths already include it.
 
 You can also browse the full Swagger UI at:
 
@@ -59,10 +68,10 @@ port.  The Swagger UI URL will update accordingly.
 
 ## Quick reference
 
-| Host | Port | API Base URL | Swagger URL |
-|------|------|--------------|-------------|
-| `localhost` | `6397` | `http://localhost:6397/rest` | `http://localhost:6397/swagger/index.html` |
-| `<your‑IP>` | `<config‑port>` | `http://<your‑IP>:<config‑port>/rest` | `http://<your‑IP>:<config‑port>/swagger/index.html` |
+| Host | Port | WebUI Base URL | Swagger URL |
+|------|------|----------------|-------------|
+| `localhost` | `6397` | `http://localhost:6397` | `http://localhost:6397/swagger/index.html` |
+| `<your‑IP>` | `<config‑port>` | `http://<your‑IP>:<config‑port>` | `http://<your‑IP>:<config‑port>/swagger/index.html` |
 
 The information above is based on the **LMU game version** used in this
 documentation.  If you are running a different patch, consult the

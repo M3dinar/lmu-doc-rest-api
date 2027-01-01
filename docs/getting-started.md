@@ -10,11 +10,15 @@
 The REST API is served by LMU’s built‑in WebUI.  The host and port are
 configured in `UserData/player/Settings.JSON`.
 
-With the default settings the API is reachable at:
+With the default settings the WebUI is reachable at:
 
 ```text
-http://localhost:6397/rest
+http://localhost:6397
 ```
+
+Append the endpoint path exactly as shown in the Swagger specification. For
+example, `GET /navigation/state` is available at
+`http://localhost:6397/navigation/state`.
 
 If you modify the configuration (for example, change the bind address to
 `0.0.0.0` or a custom IP), the base URL will update accordingly.  See
